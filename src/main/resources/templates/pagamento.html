@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finalize seu pedido Komorebi escolhendo a forma de pagamento.">
+
+    <title>Pagamento | Komorebi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/pagamento.css}">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+        <div class="container-fluid">
+
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
+
+                <span class="ms-3">
+                    <span class="brand-title d-block">Komorebi</span>
+                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/contato}">Contato</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link nav-order" th:href="@{/delivery}">Pedir agora</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
+
+<main class="payment-page">
+
+    <section class="payment-hero container-narrow">
+
+        <span class="eyebrow">KOMOREBI DELIVERY</span>
+
+        <h1 class="page-title">Finalizar pagamento</h1>
+
+        <p class="lead-copy">
+            Estamos quase lá! Escolha sua forma de pagamento
+            para concluir seu pedido.
+        </p>
+
+    </section>
+
+    <div class="payment-layout container-narrow">
+
+        <section class="payment-panel">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">ETAPA FINAL</span>
+
+                <h2>Como deseja pagar?</h2>
+
+                <p>Selecione uma das opções disponíveis.</p>
+
+            </div>
+
+            <form id="payment-form" novalidate>
+
+                <!-- FORMAS DE PAGAMENTO -->
+                <div class="payment-methods">
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="pagamento"
+                               value="PIX"
+                               required>
+
+                        <span class="payment-option-content">
+
+                            <span class="payment-icon">◈</span>
+
+                            <span class="payment-description">
+                                <strong>Pix</strong>
+                                <small>Pagamento instantâneo</small>
+                            </span>
+
+                            <span class="payment-check"></span>
+
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="pagamento"
+                               value="CARTAO_CREDITO">
+
+                        <span class="payment-option-content">
+
+                            <span class="payment-icon">▤</span>
+
+                            <span class="payment-description">
+                                <strong>Cartão de crédito</strong>
+                                <small>Pagamento com possibilidade de parcelamento</small>
+                            </span>
+
+                            <span class="payment-check"></span>
+
+                        </span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="pagamento"
+                               value="CARTAO_DEBITO">
+
+                        <span class="payment-option-content">
+
+                            <span class="payment-icon">▣</span>
+
+                            <span class="payment-description">
+                                <strong>Cartão de débito</strong>
+                                <small>Pagamento à vista, sem parcelamento</small>
+                            </span>
+
+                            <span class="payment-check"></span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <!-- PIX -->
+                <div class="payment-details"
+                     id="pix-details"
+                     hidden>
+
+                    <h3>Pagamento via Pix</h3>
+
+                    <p>
+                        Confira o QR Code demonstrativo abaixo.
+                        Esta simulação não gera uma cobrança Pix real.
+                    </p>
+
+                    <!-- O JAVASCRIPT INSERE O QR CODE AQUI -->
+                    <div id="pix-qr-container"
+                         class="pix-qr-container"
+                         aria-live="polite">
+
+                    </div>
+
+                </div>
+
+                <!-- DADOS DO CARTÃO -->
+                <div class="payment-details"
+                     id="card-details"
+                     hidden>
+
+                    <h3 id="card-details-title">Dados do cartão</h3>
+
+                    <p id="card-details-description">
+                        Preencha os dados fictícios para simular o pagamento.
+                    </p>
+
+                    <div class="card-fields">
+
+                        <div class="card-field">
+
+                            <label for="card-holder">Nome do titular</label>
+
+                            <input type="text"
+                                   id="card-holder"
+                                   name="cardHolder"
+                                   placeholder="Nome como aparece no cartão"
+                                   maxlength="80"
+                                   autocomplete="off"
+                                   disabled>
+
+                        </div>
+
+                        <div class="card-field">
+
+                            <label for="card-number">Número do cartão</label>
+
+                            <input type="text"
+                                   id="card-number"
+                                   name="cardNumber"
+                                   placeholder="0000 0000 0000 0000"
+                                   inputmode="numeric"
+                                   maxlength="19"
+                                   autocomplete="off"
+                                   disabled>
+
+                        </div>
+
+                        <div class="card-field">
+
+                            <label for="card-expiry">Validade</label>
+
+                            <input type="text"
+                                   id="card-expiry"
+                                   name="cardExpiry"
+                                   placeholder="MM/AA"
+                                   inputmode="numeric"
+                                   maxlength="5"
+                                   autocomplete="off"
+                                   disabled>
+
+                        </div>
+
+                        <div class="card-field">
+
+                            <label for="card-cvv">Código de segurança</label>
+
+                            <input type="password"
+                                   id="card-cvv"
+                                   name="cardCvv"
+                                   placeholder="CVV"
+                                   inputmode="numeric"
+                                   maxlength="4"
+                                   autocomplete="off"
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PARCELAMENTO: SOMENTE CRÉDITO -->
+                    <div class="card-field installment-field"
+                         id="installment-field"
+                         hidden>
+
+                        <label for="card-installments">
+                            Quantidade de parcelas
+                        </label>
+
+                        <select id="card-installments"
+                                name="installments"
+                                disabled>
+
+                            <option value="1">À vista (1x)</option>
+                            <option value="2">2 parcelas</option>
+                            <option value="3">3 parcelas</option>
+                            <option value="4">4 parcelas</option>
+                            <option value="5">5 parcelas</option>
+                            <option value="6">6 parcelas</option>
+                            <option value="7">7 parcelas</option>
+                            <option value="8">8 parcelas</option>
+                            <option value="9">9 parcelas</option>
+                            <option value="10">10 parcelas</option>
+                            <option value="11">11 parcelas</option>
+                            <option value="12">12 parcelas</option>
+
+                        </select>
+
+                        <small>
+                            O parcelamento é uma simulação. As condições reais
+                            dependem do serviço de pagamento integrado.
+                        </small>
+
+                    </div>
+
+                    <p class="card-demo-notice">
+                        Demonstração acadêmica: não informe dados reais de cartão.
+                    </p>
+
+                </div>
+
+                <!-- SEGURANÇA -->
+                <div class="payment-security">
+
+                    <span>◇</span>
+
+                    <p>
+                        Esta página é uma demonstração acadêmica.
+                        Não informe senhas bancárias nem dados reais de pagamento.
+                    </p>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="payment-actions">
+
+                    <a th:href="@{/delivery}" class="btn-back">
+                        Voltar ao pedido
+                    </a>
+
+                    <button type="submit" class="btn-payment">
+                        Confirmar forma de pagamento
+                    </button>
+
+                </div>
+
+                <!-- MENSAGENS DO JAVASCRIPT -->
+                <div id="payment-feedback"
+                     class="payment-feedback"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- RESUMO DA COMPRA -->
+        <aside class="payment-summary">
+
+            <span class="eyebrow">SEU PEDIDO</span>
+
+            <h2>Resumo da compra</h2>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-products">
+
+                <h3>Produtos selecionados</h3>
+
+                <div id="payment-items">
+                    <p>Carregando seu pedido...</p>
+                </div>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="payment-subtotal">R$ 0,00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Taxa de entrega</span>
+
+                <strong id="payment-delivery">A calcular</strong>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <strong id="payment-total">A calcular</strong>
+
+            </div>
+
+            <p class="summary-note">
+                O valor final será atualizado após o cálculo
+                da taxa de entrega.
+            </p>
+
+            <div class="summary-decoration">
+
+                <span>いただきます</span>
+
+                <small>Uma experiência especial espera por você.</small>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="site-footer">
+
+    <div class="footer-inner container-narrow">
+
+        <div class="footer-brand">
+
+            <strong>Komorebi</strong>
+
+            <span>O Japão clássico no seu paladar</span>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cardapio}">Cardápio</a>
+            <a th:href="@{/contato}">Contato</a>
+            <a th:href="@{/termos}">Termos</a>
+
+        </div>
+
+        <p>
+            © <span data-current-year></span> Komorebi.
+            Todos os direitos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/site.js}"></script>
+
+<script th:src="@{/js/pagamento.js}"></script>
+
+</body>
+</html>

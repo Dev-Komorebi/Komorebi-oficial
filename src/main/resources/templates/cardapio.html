@@ -1,61 +1,358 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Conheça o cardápio do restaurante japonês Komorebi.">
+
   <title>Cardápio | Komorebi</title>
-  <link rel="icon" href="../static/img/logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link href="../static/css/theme.css?v=8" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <link rel="stylesheet" th:href="@{/css/cardapio.css}">
 </head>
+
 <body>
-  <header class="site-header"><nav class="navbar navbar-expand-lg" aria-label="Navegação principal"><div class="container-fluid"><a class="navbar-brand d-flex align-items-center" href="index.html"><img class="brand-logo" src="../static/img/logo.png" alt="Logo Komorebi"><span class="ms-3"><span class="brand-title d-block">Komorebi</span><span class="brand-sub d-block">O Japão clássico no seu paladar</span></span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="cardapio.html">Cardápio</a></li><li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li><li class="nav-item"><a class="nav-link nav-order" href="delivery.html">Pedir agora</a></li></ul></div></div></nav></header>
 
-  <section class="page-hero container-narrow"><p class="eyebrow">Seleção Komorebi</p><h1 class="page-title">Nosso cardápio</h1><p class="lead-copy">Conheça 15 pratos e 10 sobremesas inspirados na tradição e nos sabores do Japão.</p></section>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+    <div class="container-fluid">
 
-  <main class="menu-page container">
-    <section class="menu-section" id="pratos">
-      <div class="menu-section-heading"><div><p class="eyebrow">15 opções</p><h2 class="section-heading">Pratos</h2></div><p>Entradas, combinados, pratos quentes, sushi e sashimi.</p></div>
-      <div class="menu-grid">
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO1.png" alt="Unagi Nigiri"><div class="card-body"><h3 class="card-title">Unagi Nigiri</h3><p class="card-text">10 unidades de enguia grelhada com teriyaki, gergelim e arroz temperado.<span class="price">R$ 36,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO2.png" alt="Ikura Gunkan"><div class="card-body"><h3 class="card-title">Ikura Gunkan</h3><p class="card-text">10 unidades com alga nori, arroz, ovas de salmão e pepino.<span class="price">R$ 42,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO3.png" alt="Combinado Tradicional"><div class="card-body"><h3 class="card-title">Combinado Tradicional</h3><p class="card-text">12 peças com nigiris, hossomakis, salmão, atum e camarão.<span class="price">R$ 68,00</span></p><a class="btn btn-primary" href="delivery.html#destaques">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO4.png" alt="Experiência Kaiseki"><div class="card-body"><h3 class="card-title">Experiência Kaiseki</h3><p class="card-text">Menu degustação com grelhados, tempurá e sashimi de peixes nobres.<span class="price">R$ 210,00</span></p><a class="btn btn-primary" href="delivery.html#destaques">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO5.png" alt="Sashimi de Salmão"><div class="card-body"><h3 class="card-title">Sashimi de Salmão</h3><p class="card-text">5 fatias frescas acompanhadas de gengibre e wasabi.<span class="price">R$ 38,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO6.png" alt="Tako Sashimi"><div class="card-body"><h3 class="card-title">Tako Sashimi</h3><p class="card-text">Fatias de polvo macio, levemente cozido, com pepino.<span class="price">R$ 52,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO9.png" alt="Ramen da Casa"><div class="card-body"><h3 class="card-title">Ramen da Casa</h3><p class="card-text">Caldo encorpado, massa artesanal, ovo marinado e vegetais.<span class="price">R$ 37,00</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO10.png" alt="Tonkatsu Teishoku"><div class="card-body"><h3 class="card-title">Tonkatsu Teishoku</h3><p class="card-text">Lombo empanado em panko, arroz, missoshiru e repolho.<span class="price">R$ 35,99</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/temaki-salmao.jpg" alt="Temaki de Salmão"><div class="card-body"><h3 class="card-title">Temaki de Salmão</h3><p class="card-text">Cone de alga com arroz, salmão fresco, cebolinha e cream cheese.<span class="price">R$ 28,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/hot-roll.jpg" alt="Hot Roll Especial"><div class="card-body"><h3 class="card-title">Hot Roll Especial</h3><p class="card-text">10 unidades crocantes com salmão, cream cheese e tarê.<span class="price">R$ 32,00</span></p><a class="btn btn-primary" href="delivery.html#frios">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/yakisoba.jpg" alt="Yakisoba Tradicional"><div class="card-body"><h3 class="card-title">Yakisoba Tradicional</h3><p class="card-text">Macarrão, legumes, carne e frango ao molho oriental.<span class="price">R$ 39,90</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/gyoza.jpg" alt="Gyoza Suíno"><div class="card-body"><h3 class="card-title">Gyoza Suíno</h3><p class="card-text">6 pasteizinhos japoneses grelhados, recheados com carne suína.<span class="price">R$ 26,00</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/shimeji.jpg" alt="Shimeji na Manteiga"><div class="card-body"><h3 class="card-title">Shimeji na Manteiga</h3><p class="card-text">Cogumelos salteados com manteiga, shoyu e cebolinha.<span class="price">R$ 29,00</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/poke-salmao.jpg" alt="Poke de Salmão"><div class="card-body"><h3 class="card-title">Poke de Salmão</h3><p class="card-text">Arroz, salmão, sunomono, manga, edamame e molho tarê.<span class="price">R$ 44,00</span></p><a class="btn btn-primary" href="delivery.html#destaques">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/teppanyaki-salmao.jpg" alt="Teppanyaki de Salmão"><div class="card-body"><h3 class="card-title">Teppanyaki de Salmão</h3><p class="card-text">Salmão grelhado na chapa com legumes e arroz japonês.<span class="price">R$ 62,00</span></p><a class="btn btn-primary" href="delivery.html#quentes">Fazer pedido</a></div></article>
+      <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+        <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
+
+        <span class="ms-3">
+                    <span class="brand-title d-block">Komorebi</span>
+                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+                </span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" th:href="@{/cardapio}" aria-current="page">Cardápio</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/contato}">Contato</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link nav-order" th:href="@{/delivery}">Pedir agora</a>
+          </li>
+        </ul>
       </div>
-    </section>
 
-    <section class="menu-section" id="sobremesas">
-      <div class="menu-section-heading"><div><p class="eyebrow">10 opções</p><h2 class="section-heading">Sobremesas</h2></div><p>Doces japoneses clássicos e criações refrescantes da casa.</p></div>
-      <div class="menu-grid">
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO7.png" alt="Sorvete de Matcha"><div class="card-body"><h3 class="card-title">Sorvete de Matcha</h3><p class="card-text">Duas bolas de sorvete artesanal de chá verde.<span class="price">R$ 22,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/CARDAPIO8.png" alt="Kakigori de Morango"><div class="card-body"><h3 class="card-title">Kakigori de Morango</h3><p class="card-text">Gelo raspado com calda artesanal e leite condensado.<span class="price">R$ 18,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/mochi-trio.jpg" alt="Mochi Trio"><div class="card-body"><h3 class="card-title">Mochi Trio</h3><p class="card-text">Três mochis nos sabores matcha, morango e chocolate.<span class="price">R$ 24,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/dorayaki.jpg" alt="Dorayaki"><div class="card-body"><h3 class="card-title">Dorayaki</h3><p class="card-text">Panquecas japonesas macias recheadas com doce de feijão azuki.<span class="price">R$ 16,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/tempura-sorvete.jpg" alt="Tempurá de Sorvete"><div class="card-body"><h3 class="card-title">Tempurá de Sorvete</h3><p class="card-text">Sorvete de creme empanado, com calda de chocolate.<span class="price">R$ 27,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/cheesecake-yuzu.jpg" alt="Cheesecake de Yuzu"><div class="card-body"><h3 class="card-title">Cheesecake de Yuzu</h3><p class="card-text">Cheesecake leve com o aroma cítrico do yuzu.<span class="price">R$ 25,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/purin.jpg" alt="Purin Japonês"><div class="card-body"><h3 class="card-title">Purin Japonês</h3><p class="card-text">Pudim japonês cremoso com caramelo delicado.<span class="price">R$ 17,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/taiyaki.jpg" alt="Taiyaki"><div class="card-body"><h3 class="card-title">Taiyaki</h3><p class="card-text">Massa em formato de peixe com recheio de creme ou azuki.<span class="price">R$ 19,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/dango-mitarashi.jpg" alt="Dango Mitarashi"><div class="card-body"><h3 class="card-title">Dango Mitarashi</h3><p class="card-text">Bolinhos de arroz no espeto com calda agridoce de shoyu.<span class="price">R$ 15,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-        <article class="card"><img class="card-img-top" src="../static/img/pratos/parfait-matcha.jpg" alt="Parfait de Matcha"><div class="card-body"><h3 class="card-title">Parfait de Matcha</h3><p class="card-text">Camadas de creme, matcha, frutas, azuki e flocos crocantes.<span class="price">R$ 29,00</span></p><a class="btn btn-primary" href="delivery.html#sobremesas">Fazer pedido</a></div></article>
-      </div>
-    </section>
-  </main>
+    </div>
+  </nav>
+</header>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>Komorebi</strong><span>© <span data-current-year></span> — Culinária japonesa com tradição.</span></div><div class="footer-links"><a href="index.html">Home</a><a href="delivery.html">Delivery</a><a href="contato.html">Contato</a><a href="login_cliente.html">Área do cliente</a><a href="termos.html">Termos</a></div></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/site.js?v=5"></script>
+<main>
+
+  <!-- HERO -->
+  <section class="menu-hero">
+    <div class="container">
+      <p class="eyebrow">SELEÇÃO KOMOREBI</p>
+      <h1>Nosso cardápio</h1>
+      <p>Uma experiência de sabores inspirada na tradição e na culinária japonesa.</p>
+    </div>
+  </section>
+
+  <!-- PRATOS -->
+  <section class="menu-section container">
+
+    <div class="section-heading">
+      <span>14 OPÇÕES</span>
+      <h2>Pratos</h2>
+      <p>Entradas, combinados, pratos quentes, sushi e sashimi.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO1.png}" alt="Unagi Nigiri" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Unagi Nigiri</h3>
+          <p>10 unidades de enguia grelhada com teriyaki, gergelim e arroz temperado.</p>
+          <strong>R$ 36,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO2.png}" alt="Ikura Gunkan" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Ikura Gunkan</h3>
+          <p>10 unidades com alga nori, arroz, ovas de salmão e pepino.</p>
+          <strong>R$ 42,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO3.png}" alt="Combinado Tradicional" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Combinado Tradicional</h3>
+          <p>12 peças com nigiris, hossomakis, salmão, atum e camarão.</p>
+          <strong>R$ 68,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO4.png}" alt="Experiência Kaiseki" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Experiência Kaiseki</h3>
+          <p>Menu degustação com grelhados, tempurá e sashimi de peixes nobres.</p>
+          <strong>R$ 210,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO5.png}" alt="Sashimi de Salmão" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Sashimi de Salmão</h3>
+          <p>5 fatias frescas acompanhadas de gengibre e wasabi.</p>
+          <strong>R$ 38,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO6.png}" alt="Tako Sashimi" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Tako Sashimi</h3>
+          <p>Fatias de polvo macio, levemente cozido, com pepino.</p>
+          <strong>R$ 52,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO7.png}" alt="Ramen da Casa" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Ramen da Casa</h3>
+          <p>Caldo encorpado, massa artesanal, ovo marinado e vegetais.</p>
+          <strong>R$ 37,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO8.png}" alt="Tonkatsu Teishoku" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Tonkatsu Teishoku</h3>
+          <p>Lombo empanado em panko, arroz, missoshiru e repolho.</p>
+          <strong>R$ 35,99</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO9.png}" alt="Temaki de Salmão" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Temaki de Salmão</h3>
+          <p>Cone de alga com arroz, salmão fresco, cebolinha e cream cheese.</p>
+          <strong>R$ 28,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO10.png}" alt="Hot Roll Especial" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Hot Roll Especial</h3>
+          <p>10 unidades crocantes com salmão, cream cheese e tarê.</p>
+          <strong>R$ 32,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO1.png}" alt="Yakisoba Tradicional" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Yakisoba Tradicional</h3>
+          <p>Macarrão, legumes, carne e frango ao molho oriental.</p>
+          <strong>R$ 39,90</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO2.png}" alt="Gyoza Suíno" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Gyoza Suíno</h3>
+          <p>6 pasteizinhos japoneses grelhados, recheados com carne suína.</p>
+          <strong>R$ 26,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO3.png}" alt="Shimeji na Manteiga" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Shimeji na Manteiga</h3>
+          <p>Cogumelos salteados com manteiga, shoyu e cebolinha.</p>
+          <strong>R$ 29,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO4.png}" alt="Poke de Salmão" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Poke de Salmão</h3>
+          <p>Arroz, salmão, sunomono, manga, edamame e molho tarê.</p>
+          <strong>R$ 44,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO5.png}" alt="Teppanyaki de Salmão" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Teppanyaki de Salmão</h3>
+          <p>Salmão grelhado na chapa com legumes e arroz japonês.</p>
+          <strong>R$ 62,00</strong>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SOBREMESAS -->
+  <section class="menu-section container">
+
+    <div class="section-heading">
+      <span>10 OPÇÕES</span>
+      <h2>Sobremesas</h2>
+      <p>Doces japoneses clássicos e criações refrescantes da casa.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO6.png}" alt="Sorvete de Matcha" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Sorvete de Matcha</h3>
+          <p>Duas bolas de sorvete artesanal de chá verde.</p>
+          <strong>R$ 22,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO7.png}" alt="Kakigori de Morango" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Kakigori de Morango</h3>
+          <p>Gelo raspado com calda artesanal e leite condensado.</p>
+          <strong>R$ 18,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO8.png}" alt="Mochi Trio" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Mochi Trio</h3>
+          <p>Três mochis nos sabores matcha, morango e chocolate.</p>
+          <strong>R$ 24,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO9.png}" alt="Dorayaki" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Dorayaki</h3>
+          <p>Panquecas japonesas macias recheadas com doce de feijão azuki.</p>
+          <strong>R$ 16,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO10.png}" alt="Tempurá de Sorvete" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Tempurá de Sorvete</h3>
+          <p>Sorvete de creme empanado, com calda de chocolate.</p>
+          <strong>R$ 27,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO1.png}" alt="Cheesecake de Yuzu" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Cheesecake de Yuzu</h3>
+          <p>Cheesecake leve com o aroma cítrico do yuzu.</p>
+          <strong>R$ 25,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO2.png}" alt="Purin Japonês" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Purin Japonês</h3>
+          <p>Pudim japonês cremoso com caramelo delicado.</p>
+          <strong>R$ 17,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO3.png}" alt="Taiyaki" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Taiyaki</h3>
+          <p>Massa em formato de peixe com recheio de creme ou azuki.</p>
+          <strong>R$ 19,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO4.png}" alt="Dango Mitarashi" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Dango Mitarashi</h3>
+          <p>Bolinhos de arroz no espeto com calda agridoce de shoyu.</p>
+          <strong>R$ 15,00</strong>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img th:src="@{/img/CARDAPIO5.png}" alt="Parfait de Matcha" loading="lazy">
+        <div class="menu-card-content">
+          <h3>Parfait de Matcha</h3>
+          <p>Camadas de creme, matcha, frutas, azuki e flocos crocantes.</p>
+          <strong>R$ 29,00</strong>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <strong>Komorebi</strong>
+      <span>© <span data-current-year></span> — Culinária japonesa com tradição.</span>
+    </div>
+
+    <div class="footer-links">
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/delivery}">Delivery</a>
+      <a th:href="@{/contato}">Contato</a>
+      <a th:href="@{/login_cliente}">Área do cliente</a>
+      <a th:href="@{/termos}">Termos</a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/site.js}"></script>
+
 </body>
 </html>

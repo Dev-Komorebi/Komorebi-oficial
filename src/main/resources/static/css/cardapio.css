@@ -1,314 +1,350 @@
-/* =========================================================
-   CORES PRINCIPAIS
-   ========================================================= */
-
-:root {
-  --vermelho: #8b1e24;
-  --vermelho-escuro: #4d1014;
-  --vinho: #351015;
-
-  --preto: #121212;
-  --carvao: #1c1a18;
-  --marrom: #3b2920;
-  --madeira: #5a3826;
-
-  --dourado: #c49a4a;
-  --dourado-claro: #e0bd70;
-
-  --creme-escuro: #d8c9ae;
-
-  --texto: #eee5d5;
-  --texto-secundario: #b9ad99;
-}
-
 
 /* =========================================================
-   CONFIGURAÇÕES GERAIS
+   KOMOREBI — CARDÁPIO
+   Identidade visual baseada na HOME
    ========================================================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "Noto Sans JP", sans-serif;
-  background-color: var(--preto);
-  color: var(--texto);
-}
 
 
 /* =========================================================
    NAVBAR
    ========================================================= */
 
-.navbar {
+.site-header {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.site-header .navbar {
   background: linear-gradient(135deg, #0d0d0d 0%, #241313 50%, #111111 100%) !important;
   border-bottom: 3px solid var(--dourado);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
   padding: 1rem 0 !important;
 }
 
-.navbar-brand {
+.site-header .navbar-brand {
   color: var(--dourado-claro) !important;
   font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: 1px;
-  transition: 0.3s ease;
   margin-right: 3rem !important;
 }
 
-.navbar-brand:hover {
+.site-header .navbar-brand:hover {
   color: var(--dourado) !important;
   text-shadow: 0 0 10px rgba(196, 154, 74, 0.3);
 }
 
-.navbar-toggler {
-  border-color: var(--dourado) !important;
+.site-header .brand-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--creme-escuro);
+  box-shadow: 0 0 12px rgba(241, 231, 210, 0.15);
+  transition: 0.3s ease;
 }
 
-.navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23e0bd70' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+.site-header .brand-logo:hover {
+  transform: scale(1.05);
 }
 
-.navbar-collapse {
-  padding-top: 1rem;
-  padding-bottom: 0 !important;
-}
-
-.navbar-nav {
-  gap: 0.5rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-left: auto;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-}
-
-.nav-link {
-  color: #ded3c0 !important;
-  font-weight: 500;
-  padding: 0.75rem 1.2rem !important;
-  border-radius: 4px;
-  transition: 0.25s ease;
-  margin: 0 0.3rem;
-  white-space: nowrap;
-}
-
-.nav-link:hover {
-  background-color: var(--vermelho-escuro);
-  color: var(--dourado-claro) !important;
-}
-
-.nav-link.active {
-  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
-  color: white !important;
-  border-bottom: 2px solid var(--dourado);
-}
-
-
-/* =========================================================
-   MAIN CONTENT
-   ========================================================= */
-
-body > h1 {
-  text-align: center;
+.site-header .brand-title {
   color: var(--dourado-claro);
   font-weight: 700;
   letter-spacing: 1px;
-  margin-top: 60px;
-  margin-bottom: 50px;
-  font-size: 2.2rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  position: relative;
 }
 
-body > h1::after {
-  content: "";
-  display: block;
-  width: 90px;
-  height: 3px;
-  margin: 15px auto 0;
-  background: linear-gradient(90deg, var(--vermelho), var(--dourado), var(--vermelho));
-  border-radius: 10px;
+.site-header .brand-sub {
+  color: var(--texto-secundario) !important;
+  font-size: 0.82rem;
 }
 
-
-/* =========================================================
-   CONTAINER E CARDS
-   ========================================================= */
-
-body {
-  padding: 0 15px;
+.site-header .navbar-toggler {
+  border: 1px solid var(--dourado) !important;
+  border-radius: 12px;
 }
 
-.card {
-  background-color: var(--carvao);
-  border: 1px solid #594330;
-  border-radius: 8px;
-  margin-bottom: 40px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-  transition: 0.3s ease;
-  max-width: 100%;
+.site-header .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.2);
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(196, 154, 74, 0.15);
-  border-color: var(--dourado);
+.site-header .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23e0bd70' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-.card-img-top {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  filter: brightness(0.75) contrast(1.08);
-  transition: 0.4s ease;
+.site-header .navbar-collapse {
+  padding-top: 0;
 }
 
-.card:hover .card-img-top {
-  filter: brightness(0.85) contrast(1.1);
-  transform: scale(1.02);
-}
-
-.card-body {
-  padding: 25px;
-  background-color: var(--carvao);
-}
-
-.card-title {
-  color: var(--dourado-claro);
-  font-weight: 700;
-  font-size: 1.3rem;
-  margin-bottom: 15px;
-  letter-spacing: 0.5px;
-}
-
-.card-text {
-  color: var(--texto-secundario);
-  line-height: 1.6;
-  font-size: 0.95rem;
-  margin-bottom: 20px;
-}
-
-.btn-primary {
-  background-color: var(--vermelho);
-  border-color: var(--vermelho);
-  color: white;
-  font-weight: 600;
-  padding: 12px 25px;
-  border-radius: 4px;
-  transition: 0.3s ease;
-  width: 100%;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-size: 0.9rem;
-}
-
-.btn-primary:hover {
-  background-color: var(--vermelho-escuro);
-  border-color: var(--vermelho-escuro);
-  box-shadow: 0 0 15px rgba(196, 154, 74, 0.3);
-  color: var(--dourado-claro);
-}
-
-
-/* =========================================================
-   GRID RESPONSIVO PARA CARDS
-   ========================================================= */
-
-body > .card {
-  max-width: 100%;
+.site-header .navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
-  margin-right: auto;
 }
 
-@media (min-width: 768px) {
-  body {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 0 20px;
-  }
-
-  body > h1 {
-    flex: 0 0 100%;
-    order: -1;
-  }
-
-  body > nav {
-    flex: 0 0 100%;
-    order: -2;
-  }
-
-  body > footer {
-    flex: 0 0 100%;
-    order: 999;
-  }
-
-  .card {
-    flex: 0 0 calc(50% - 10px);
-    max-width: 100%;
-  }
+.site-header .nav-item {
+  display: flex;
+  align-items: center;
 }
 
-@media (min-width: 1200px) {
-  .card {
-    flex: 0 0 calc(33.333% - 14px);
-  }
+.site-header .nav-link {
+  color: #ded3c0 !important;
+  font-weight: 500;
+  padding: 10px 20px !important;
+  border: 1px solid transparent !important;
+  border-radius: 50px !important;
+  margin: 0 0.2rem;
+  white-space: nowrap;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: 0.25s ease;
 }
 
-@media (min-width: 1400px) {
-  .card {
-    flex: 0 0 calc(25% - 15px);
-  }
+/* TODOS OS LINKS NO HOVER */
+
+.site-header .nav-link:hover {
+  background-color: var(--vermelho-escuro) !important;
+  color: var(--dourado-claro) !important;
+  border-color: rgba(196, 154, 74, 0.4) !important;
+}
+
+/* LINK ATIVO SEM FUNDO VERMELHO */
+
+.site-header .navbar-nav .nav-link.active,
+.site-header .navbar-nav .nav-link.active:focus {
+  background: transparent !important;
+  color: #ded3c0 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* LINK ATIVO NO HOVER */
+
+.site-header .navbar-nav .nav-link.active:hover {
+  background-color: var(--vermelho-escuro) !important;
+  color: var(--dourado-claro) !important;
+  border-color: rgba(196, 154, 74, 0.4) !important;
+}
+
+/* PEDIR AGORA SEM DESTAQUE PERMANENTE */
+
+.site-header .navbar-nav .nav-link.nav-order,
+.site-header .navbar-nav .nav-link.nav-order:focus {
+  background: transparent !important;
+  color: #ded3c0 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.site-header .navbar-nav .nav-link.nav-order:hover {
+  background-color: var(--vermelho-escuro) !important;
+  color: var(--dourado-claro) !important;
+  border-color: rgba(196, 154, 74, 0.4) !important;
 }
 
 
 /* =========================================================
-   FOOTER
+   HERO
+   ========================================================= */
+
+.menu-hero {
+  position: relative;
+  padding: 75px 20px;
+  text-align: center;
+  background:
+          radial-gradient(circle at 15% 10%, rgba(139, 30, 36, 0.22), transparent 28%),
+          radial-gradient(circle at 85% 90%, rgba(196, 154, 74, 0.10), transparent 25%),
+          linear-gradient(135deg, #171514 0%, #251b18 45%, #171515 100%);
+  border-bottom: 1px solid rgba(196, 154, 74, 0.2);
+}
+
+.menu-hero .container {
+  max-width: 850px;
+}
+
+.menu-hero .eyebrow {
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.menu-hero h1 {
+  margin: 15px 0;
+  color: var(--dourado-claro);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.menu-hero p:not(.eyebrow) {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--texto-secundario);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SEÇÕES
+   ========================================================= */
+
+.menu-section.container {
+  width: 90%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 70px 0;
+}
+
+.menu-section + .menu-section {
+  border-top: 1px solid rgba(196, 154, 74, 0.15);
+}
+
+.menu-section .section-heading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.menu-section .section-heading span {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--dourado);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.menu-section .section-heading h2 {
+  margin: 0 0 12px;
+  color: var(--dourado-claro);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+}
+
+.menu-section .section-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--texto-secundario);
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   GRADE DE PRODUTOS
+   ========================================================= */
+
+.menu-section .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+  width: 100%;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.menu-section .menu-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #29211d, #191513);
+  border: 1px solid rgba(196, 154, 74, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition: 0.3s ease;
+}
+
+.menu-section .menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dourado);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================================
+   IMAGENS
+   ========================================================= */
+
+.menu-section .menu-card img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.menu-section .menu-card:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================================
+   CONTEÚDO DOS CARDS
+   ========================================================= */
+
+.menu-section .menu-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.menu-section .menu-card-content h3 {
+  margin: 0 0 12px;
+  color: var(--dourado-claro);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.menu-section .menu-card-content p {
+  flex: 1;
+  margin: 0 0 18px;
+  color: var(--texto-secundario);
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.menu-section .menu-card-content strong {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--dourado);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   RODAPÉ
    ========================================================= */
 
 .site-footer {
-  background: linear-gradient(135deg, #0b0b0b, #241214, #0e0e0e);
-  color: var(--texto);
-  padding: 35px 0;
-  border-top: 4px solid var(--dourado);
-  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.5);
-  margin-top: 80px;
-  width: 100%;
-}
-
-.site-footer .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.site-footer strong {
-  color: var(--dourado-claro);
-  font-size: 1.05rem;
+  background: linear-gradient(135deg, #0d0d0d, #241313);
+  border-top: 2px solid var(--dourado);
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--texto-secundario);
 }
 
 .site-footer a {
-  color: #bdb09c;
+  color: var(--dourado-claro);
   text-decoration: none;
-  transition: 0.2s ease;
+  margin: 0 10px;
+  transition: 0.25s ease;
 }
 
 .site-footer a:hover {
-  color: var(--dourado-claro);
-  text-decoration: underline;
+  color: var(--dourado);
 }
 
 
@@ -317,158 +353,117 @@ body > .card {
    ========================================================= */
 
 @media (max-width: 991px) {
-  .navbar-collapse {
+
+  .site-header .navbar-collapse {
     padding-top: 1rem;
     margin-top: 1rem;
     border-top: 1px solid rgba(196, 154, 74, 0.2);
   }
 
-  .navbar-nav {
+  .site-header .navbar-nav {
     flex-direction: column;
+    align-items: stretch;
     gap: 0.5rem;
     margin-left: 0;
   }
 
-  .nav-item {
+  .site-header .nav-item {
     width: 100%;
   }
 
-  .nav-link {
+  .site-header .nav-link {
     display: block;
     width: 100%;
-    padding: 0.75rem 1rem !important;
-    text-align: left;
+    text-align: center;
     margin: 0;
   }
 
-  .card-img-top {
-    height: 250px;
+  .menu-section .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  body > h1 {
-    font-size: 1.8rem;
-    margin-top: 40px;
-    margin-bottom: 40px;
+  .menu-section.container {
+    padding: 60px 0;
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    padding: 0 10px;
-    gap: 15px;
-  }
 
-  .card {
-    flex: 0 0 100% !important;
-    max-width: 100%;
-  }
-
-  .card-img-top {
-    height: 280px;
-  }
-
-  .card-body {
-    padding: 20px;
-  }
-
-  .card-title {
-    font-size: 1.15rem;
-    margin-bottom: 10px;
-  }
-
-  .card-text {
-    font-size: 0.9rem;
-    margin-bottom: 15px;
-  }
-
-  body > h1 {
-    font-size: 1.6rem;
-    margin-top: 30px;
-    margin-bottom: 30px;
-  }
-}
+/* =========================================================
+   CELULARES
+   ========================================================= */
 
 @media (max-width: 576px) {
-  .navbar-brand {
+
+  .site-header .navbar-brand {
     font-size: 1.1rem;
     margin-right: 1rem !important;
   }
 
-  .navbar {
+  .site-header .navbar {
     padding: 0.75rem 0 !important;
   }
 
-  .navbar-collapse {
-    padding-top: 0.75rem;
+  .site-header .brand-logo {
+    width: 52px;
+    height: 52px;
   }
 
-  .nav-link {
-    font-size: 0.9rem;
-    padding: 0.6rem 0.8rem !important;
-  }
-
-  .card-img-top {
-    height: 220px;
-  }
-
-  .card-body {
-    padding: 15px;
-  }
-
-  .card-title {
+  .site-header .brand-title {
     font-size: 1rem;
   }
 
-  .card-text {
-    font-size: 0.85rem;
-    line-height: 1.5;
+  .site-header .brand-sub {
+    font-size: 0.65rem;
   }
 
-  .btn-primary {
-    padding: 10px 20px;
-    font-size: 0.85rem;
+  .menu-hero {
+    padding: 50px 15px;
   }
 
-  body > h1 {
-    font-size: 1.4rem;
-    margin-top: 20px;
-    margin-bottom: 25px;
+  .menu-hero h1 {
+    font-size: 2.35rem;
   }
 
-  .site-footer {
-    text-align: center;
-    padding: 25px 0;
+  .menu-section.container {
+    width: 90%;
+    padding: 45px 0;
   }
 
-  .site-footer .row {
-    flex-direction: column;
-    gap: 15px;
+  .menu-section .section-heading {
+    margin-bottom: 30px;
   }
 
-  .site-footer .col-md-6 {
-    width: 100% !important;
+  .menu-section .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .menu-section .menu-card img {
+    height: 230px;
+  }
+
+  .menu-section .menu-card-content {
+    padding: 20px;
   }
 }
+
 
 /* =========================================================
-   CORREÇÃO — HEADER IGUAL À HOME E CONTATO
+   ACESSIBILIDADE
    ========================================================= */
-/* O cardápio antigo transformava o <body> em flex no desktop,
-   fazendo o header encolher para o tamanho do conteúdo. */
-body {
-  display: block !important;
-  padding: 0 !important;
-}
 
-body > .site-header {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-}
+@media (prefers-reduced-motion: reduce) {
 
-body > .site-header .navbar,
-body > .site-header .container-fluid {
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
+  .menu-section .menu-card,
+  .menu-section .menu-card img,
+  .site-header .brand-logo,
+  .site-header .nav-link {
+    transition: none;
+  }
+
+  .menu-section .menu-card:hover,
+  .menu-section .menu-card:hover img,
+  .site-header .brand-logo:hover {
+    transform: none;
+  }
 }
