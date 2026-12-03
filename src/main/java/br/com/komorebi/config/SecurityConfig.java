@@ -1,10 +1,8 @@
 
 package br.com.komorebi.config;
 
-import br.com.komorebi.service.ClienteDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -13,76 +11,53 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    private final ClienteDetailsService clienteDetailsService;
-
-    public SecurityConfig(ClienteDetailsService clienteDetailsService) {
-        this.clienteDetailsService = clienteDetailsService;
-    }
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public DaoAuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(clienteDetailsService);
-
-        provider.setPasswordEncoder(passwordEncoder());
-
-        return provider;
-    }
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
         http
-                .authenticationProvider(authenticationProvider())
-
                 .authorizeHttpRequests(auth -> auth
 
                         // Páginas públicas
                         .requestMatchers(
                                 "/",
-                                "/home",
                                 "/index",
-                                "/cardapio",
-                                "/contato",
-                                "/delivery",
                                 "/login",
                                 "/cadastro",
+                                "/contato",
+                                "/termos",
+                                "/cardapio",
+                                "/acesso-negado",
                                 "/css/**",
                                 "/js/**",
                                 "/img/**",
                                 "/images/**",
-                                "/webjars/**",
                                 "/favicon.ico"
                         ).permitAll()
 
-                        // Páginas e operações que exigem login
+                        // Área exclusiva do administrador
                         .requestMatchers(
-                                "/pedido",
-                                "/pedido/**",
-                                "/pedidos",
-                                "/pedidos/**",
-                                "/pagamento",
-                                "/pagamento/**",
-                                "/checkout",
-                                "/checkout/**"
-                        ).authenticated()
+                                "/admin",
+                                "/admin/**"
+                        ).hasRole("ADMIN")
 
-                        .anyRequest().permitAll()
+                        // Área exclusiva do cliente
+                        .requestMatchers(
+                                "/delivery",
+                                "/delivery/**",
+                                "/pedido/**",
+                                "/pedidos/**",
+                                "/pagamento/**",
+                                "/checkout/**"
+                        ).hasRole("CLIENTE")
+
+                        // Demais rotas exigem autenticação
+                        .anyRequest().authenticated()
                 )
 
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .loginProcessingUrl("/login")
-                        .usernameParameter("email")
-                        .passwordParameter("senha")
-                        .defaultSuccessUrl("/delivery", true)
-                        .failureUrl("/login?erro")
+                        .defaultSuccessUrl("/", true)
                         .permitAll()
                 )
 
@@ -92,8 +67,17 @@ public class SecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
+                )
+
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/acesso-negado")
                 );
 
         return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 }

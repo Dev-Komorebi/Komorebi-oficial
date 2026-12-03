@@ -42,8 +42,15 @@ public class Cliente {
     @Column(nullable = false, length = 255)
     private String senha;
 
+    // PERFIL DO USUÁRIO
+    @Column(name = "tipo_usuario", nullable = false, length = 20)
+    private String tipoUsuario = "CLIENTE";
+
+    // CONSTRUTOR
     public Cliente() {
     }
+
+    // GETTERS E SETTERS
 
     public Long getId() {
         return id;
@@ -131,5 +138,13 @@ public class Cliente {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getTipoUsuario() {
+        return tipoUsuario;
+    }
+
+    public void setTipoUsuario(String tipoUsuario) {
+        this.tipoUsuario = tipoUsuario;
     }
 }

@@ -1,379 +1,239 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    /* =====================================================
-       ANO ATUAL
-       ===================================================== */
-
-    document.querySelectorAll("[data-current-year]").forEach((item) => {
-        item.textContent = new Date().getFullYear();
-    });
-
-
-    /* =====================================================
-       CONFIGURAÇÕES
-       ===================================================== */
-
     const CART_KEY = "komorebi_pedido";
     const PAYMENT_KEY = "komorebi_pagamento";
     const FINAL_ORDER_KEY = "komorebi_pedido_final";
-
-    // Taxa de entrega fixa
     const DELIVERY_FEE = 10;
 
-    const paymentForm = document.querySelector("#payment-form");
-    const paymentOptions = document.querySelectorAll('input[name="pagamento"]');
+    const form = document.getElementById("payment-form");
+    const feedback = document.getElementById("payment-feedback");
 
-    const pixDetails = document.querySelector("#pix-details");
-    const cardDetails = document.querySelector("#card-details");
+    const itemsContainer = document.getElementById("payment-items");
+    const subtotalElement = document.getElementById("payment-subtotal");
+    const deliveryElement = document.getElementById("payment-delivery");
+    const totalElement = document.getElementById("payment-total");
 
-    const cardTitle = document.querySelector("#card-details-title");
-    const cardDescription = document.querySelector("#card-details-description");
+    const pixDetails = document.getElementById("pix-details");
+    const pixQrContainer = document.getElementById("pix-qr-container");
+    const cardDetails = document.getElementById("card-details");
+    const installmentField = document.getElementById("installment-field");
 
-    const cardHolder = document.querySelector("#card-holder");
-    const cardNumber = document.querySelector("#card-number");
-    const cardExpiry = document.querySelector("#card-expiry");
-    const cardCvv = document.querySelector("#card-cvv");
+    const cardHolder = document.getElementById("card-holder");
+    const cardNumber = document.getElementById("card-number");
+    const cardExpiry = document.getElementById("card-expiry");
+    const cardCvv = document.getElementById("card-cvv");
+    const installments = document.getElementById("card-installments");
 
-    const installmentField = document.querySelector("#installment-field");
-    const installmentsSelect = document.querySelector("#card-installments");
+    const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
 
-    const itemsContainer = document.querySelector("#payment-items");
-    const subtotalElement = document.querySelector("#payment-subtotal");
-    const deliveryElement = document.querySelector("#payment-delivery");
-    const totalElement = document.querySelector("#payment-total");
-
-    const feedback = document.querySelector("#payment-feedback");
-
-
-    /* =====================================================
-       FORMATAÇÃO DE MOEDA
-       ===================================================== */
-
-    function formatCurrency(value) {
-        return Number(value).toLocaleString("pt-BR", {
+    const money = value =>
+        Number(value).toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL"
         });
+
+    function showFeedback(message, type = "error") {
+        if (!feedback) return;
+
+        feedback.textContent = message;
+        feedback.className = `payment-feedback ${type}`;
+        feedback.style.display = "block";
     }
-
-
-    /* =====================================================
-       RECUPERAR CARRINHO
-       ===================================================== */
 
     function getCart() {
         try {
-            const savedCart = localStorage.getItem(CART_KEY);
+            const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
-            if (!savedCart) {
-                return [];
-            }
+            if (!Array.isArray(saved)) return [];
 
-            const cart = JSON.parse(savedCart);
-
-            if (!Array.isArray(cart)) {
-                return [];
-            }
-
-            return cart
-                .filter((item) => {
-                    return item &&
-                        typeof item.name === "string" &&
-                        item.name.trim() !== "" &&
-                        Number.isFinite(Number(item.price)) &&
-                        Number(item.price) >= 0;
-                })
-                .map((item) => ({
-                    name: item.name,
-                    price: Number(item.price),
-                    quantity: Math.max(1, parseInt(item.quantity, 10) || 1)
-                }));
-
-        } catch (error) {
-            console.error("Erro ao recuperar pedido:", error);
+            return saved.map(item => ({
+                id: Number(item.id),
+                name: String(item.name || item.nome || "Produto"),
+                price: Number(item.price || item.preco),
+                quantity: Number(item.quantity || item.quantidade)
+            })).filter(item =>
+                Number.isInteger(item.id) &&
+                item.id > 0 &&
+                Number.isFinite(item.price) &&
+                item.price >= 0 &&
+                Number.isInteger(item.quantity) &&
+                item.quantity > 0
+            );
+        } catch {
             return [];
         }
     }
 
+    let cart = getCart();
 
-    /* =====================================================
-       CALCULAR SUBTOTAL E TOTAL
-       ===================================================== */
-
-    function calculateSubtotal(cart) {
-        return cart.reduce((total, item) => {
-            return total + item.price * item.quantity;
-        }, 0);
+    function calculateSubtotal() {
+        return cart.reduce(
+            (total, item) => total + item.price * item.quantity,
+            0
+        );
     }
 
-    function calculateTotal(subtotal) {
-        return subtotal + DELIVERY_FEE;
-    }
+    function renderSummary() {
+        if (!itemsContainer || !subtotalElement ||
+            !deliveryElement || !totalElement) return;
 
+        itemsContainer.innerHTML = "";
 
-    /* =====================================================
-       EXIBIR PRODUTOS
-       ===================================================== */
-
-    function renderItems(cart) {
-        if (!itemsContainer) return;
-
-        itemsContainer.replaceChildren();
-
-        if (cart.length === 0) {
-            const message = document.createElement("p");
-            message.textContent = "Nenhum produto foi selecionado.";
-            itemsContainer.appendChild(message);
-            return;
-        }
-
-        cart.forEach((item) => {
+        cart.forEach(item => {
             const row = document.createElement("div");
-            row.className = "summary-row";
+            row.className = "payment-item";
 
             const name = document.createElement("span");
-            name.textContent = `${item.name} (${item.quantity}x)`;
+            name.textContent = `${item.quantity}x ${item.name}`;
 
-            const price = document.createElement("strong");
-            price.textContent = formatCurrency(item.price * item.quantity);
+            const price = document.createElement("span");
+            price.textContent = money(item.price * item.quantity);
 
-            row.appendChild(name);
-            row.appendChild(price);
-
+            row.append(name, price);
             itemsContainer.appendChild(row);
         });
+
+        const subtotal = calculateSubtotal();
+        const total = subtotal + DELIVERY_FEE;
+
+        subtotalElement.textContent = money(subtotal);
+        deliveryElement.textContent = money(DELIVERY_FEE);
+        totalElement.textContent = money(total);
     }
 
-
-    /* =====================================================
-       ATUALIZAR RESUMO
-       ===================================================== */
-
-    function updateSummary() {
-        const cart = getCart();
-        const subtotal = calculateSubtotal(cart);
-        const total = cart.length > 0 ? calculateTotal(subtotal) : 0;
-
-        renderItems(cart);
-
-        if (subtotalElement) {
-            subtotalElement.textContent = formatCurrency(subtotal);
-        }
-
-        if (deliveryElement) {
-            deliveryElement.textContent = formatCurrency(
-                cart.length > 0 ? DELIVERY_FEE : 0
-            );
-        }
-
-        if (totalElement) {
-            totalElement.textContent = formatCurrency(total);
-        }
-
-        return cart;
-    }
-
-
-    /* =====================================================
-       GERAR QR CODE DEMONSTRATIVO
-       ===================================================== */
-
-    function generatePixQRCode() {
-        if (!pixDetails) return;
-
-        const cart = getCart();
-
-        if (cart.length === 0) {
-            return;
-        }
-
-        const subtotal = calculateSubtotal(cart);
-        const total = calculateTotal(subtotal);
-
-        // Conteúdo demonstrativo, não é uma cobrança Pix real.
-        const demoPayload = [
-            "KOMOREBI-DEMONSTRACAO",
-            `VALOR=${total.toFixed(2)}`,
-            `ITENS=${cart.reduce((quantity, item) => quantity + item.quantity, 0)}`,
-            `ENTREGA=${DELIVERY_FEE.toFixed(2)}`
-        ].join("|");
-
-        let qrContainer = document.querySelector("#pix-qr-container");
-
-        if (!qrContainer) {
-            qrContainer = document.createElement("div");
-            qrContainer.id = "pix-qr-container";
-            qrContainer.className = "pix-qr-container";
-
-            pixDetails.appendChild(qrContainer);
-        }
-
-        qrContainer.replaceChildren();
-
-        const heading = document.createElement("h4");
-        heading.className = "pix-qr-title";
-        heading.textContent = "Seu QR Code demonstrativo";
-
-        const description = document.createElement("p");
-        description.className = "pix-qr-description";
-        description.textContent =
-            "O código abaixo representa uma simulação de pagamento. " +
-            "Não é possível realizar uma transferência com ele.";
-
-        const image = document.createElement("img");
-        image.className = "pix-qr-image";
-        image.alt = "QR Code demonstrativo do pedido Komorebi";
-        image.width = 220;
-        image.height = 220;
-        image.loading = "lazy";
-        image.referrerPolicy = "no-referrer";
-
-        const qrUrl =
-            "https://api.qrserver.com/v1/create-qr-code/" +
-            "?size=220x220&data=" +
-            encodeURIComponent(demoPayload);
-
-        image.src = qrUrl;
-
-        image.addEventListener("error", () => {
-            image.remove();
-
-            const errorMessage = document.createElement("p");
-            errorMessage.className = "pix-qr-error";
-            errorMessage.textContent =
-                "Não foi possível carregar o QR Code. Verifique sua conexão.";
-
-            qrContainer.appendChild(errorMessage);
-        });
-
-        const amount = document.createElement("strong");
-        amount.className = "pix-qr-amount";
-        amount.textContent = `Total: ${formatCurrency(total)}`;
-
-        qrContainer.appendChild(heading);
-        qrContainer.appendChild(description);
-        qrContainer.appendChild(image);
-        qrContainer.appendChild(amount);
-    }
-
-
-    /* =====================================================
-       HABILITAR OU DESABILITAR CAMPOS DO CARTÃO
-       ===================================================== */
-
-    function setCardFieldsEnabled(enabled) {
-        const fields = [
-            cardHolder,
-            cardNumber,
-            cardExpiry,
-            cardCvv
-        ];
-
-        fields.forEach((field) => {
-            if (!field) return;
-
-            field.disabled = !enabled;
-            field.required = enabled;
-        });
-    }
-
-
-    /* =====================================================
-       ATUALIZAR FORMA DE PAGAMENTO
-       ===================================================== */
-
-    function updatePaymentDetails() {
-        const selected = document.querySelector(
+    function getSelectedPayment() {
+        return document.querySelector(
             'input[name="pagamento"]:checked'
-        );
+        )?.value || "";
+    }
 
-        const method = selected ? selected.value : "";
-
-        const isPix = method === "PIX";
-        const isCredit = method === "CARTAO_CREDITO";
-        const isDebit = method === "CARTAO_DEBITO";
-        const isCard = isCredit || isDebit;
+    function updatePaymentMethod() {
+        const method = getSelectedPayment();
 
         if (pixDetails) {
-            pixDetails.hidden = !isPix;
+            pixDetails.style.display = method === "PIX" ? "block" : "none";
+        }
+
+        if (pixQrContainer) {
+            pixQrContainer.style.display = method === "PIX" ? "block" : "none";
         }
 
         if (cardDetails) {
-            cardDetails.hidden = !isCard;
+            cardDetails.style.display =
+                method === "CARTAO_CREDITO" ||
+                method === "CARTAO_DEBITO"
+                    ? "block"
+                    : "none";
         }
 
-        setCardFieldsEnabled(isCard);
-
-        // Parcelamento aparece exclusivamente no crédito.
         if (installmentField) {
-            installmentField.hidden = !isCredit;
+            installmentField.style.display =
+                method === "CARTAO_CREDITO" ? "block" : "none";
         }
 
-        if (installmentsSelect) {
-            installmentsSelect.disabled = !isCredit;
-            installmentsSelect.required = isCredit;
-
-            if (!isCredit) {
-                installmentsSelect.value = "1";
-            }
-        }
-
-        if (isCredit) {
-            if (cardTitle) {
-                cardTitle.textContent = "Dados do cartão de crédito";
-            }
-
-            if (cardDescription) {
-                cardDescription.textContent =
-                    "Preencha os dados fictícios e escolha a quantidade de parcelas.";
-            }
-
-        } else if (isDebit) {
-            if (cardTitle) {
-                cardTitle.textContent = "Dados do cartão de débito";
-            }
-
-            if (cardDescription) {
-                cardDescription.textContent =
-                    "Preencha os dados fictícios. O pagamento no débito é sempre à vista.";
-            }
-        }
-
-        // Gera o QR Code quando Pix é selecionado.
-        if (isPix) {
-            generatePixQRCode();
-        }
-
-        if (feedback) {
-            feedback.hidden = true;
+        if (installments && method === "CARTAO_DEBITO") {
+            installments.value = "1";
         }
     }
 
+    function validateCard(method) {
+        if (method === "PIX") return true;
 
-    /* =====================================================
-       FORMATAÇÃO DOS CAMPOS
-       ===================================================== */
+        const holder = cardHolder?.value.trim() || "";
+        const number = (cardNumber?.value || "").replace(/\D/g, "");
+        const expiry = cardExpiry?.value.trim() || "";
+        const cvv = (cardCvv?.value || "").replace(/\D/g, "");
+
+        if (!holder || number.length < 13 || number.length > 19 ||
+            !expiry || cvv.length < 3 || cvv.length > 4) {
+            showFeedback("Confira os dados do cartão.");
+            return false;
+        }
+
+        if (method === "CARTAO_CREDITO") {
+            const count = Number(installments?.value || 1);
+
+            if (!Number.isInteger(count) || count < 1 || count > 12) {
+                showFeedback("Selecione uma quantidade válida de parcelas.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function getPaymentName(method) {
+        const names = {
+            PIX: "Pix",
+            CARTAO_CREDITO: "Cartão de crédito",
+            CARTAO_DEBITO: "Cartão de débito"
+        };
+
+        return names[method] || "Não informado";
+    }
+
+    async function saveOrder(method) {
+        const payload = {
+            itens: cart.map(item => ({
+                produtoId: item.id,
+                quantidade: item.quantity
+            })),
+            formaPagamento: method
+        };
+
+        const headers = {
+            "Content-Type": "application/json"
+        };
+
+        if (csrfToken && csrfHeader) {
+            headers[csrfHeader] = csrfToken;
+        }
+
+        const response = await fetch("/pedidos", {
+            method: "POST",
+            headers,
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch {
+            // A resposta pode não conter JSON.
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                result.erro ||
+                result.message ||
+                `Não foi possível registrar o pedido. Código ${response.status}.`
+            );
+        }
+
+        return result;
+    }
+
+    if (document.querySelectorAll('input[name="pagamento"]').length) {
+        document.querySelectorAll('input[name="pagamento"]').forEach(radio => {
+            radio.addEventListener("change", updatePaymentMethod);
+        });
+    }
 
     if (cardNumber) {
         cardNumber.addEventListener("input", () => {
-            let value = cardNumber.value
-                .replace(/\D/g, "")
-                .slice(0, 16);
-
-            value = value.replace(/(\d{4})(?=\d)/g, "$1 ");
-
-            cardNumber.value = value;
+            const digits = cardNumber.value.replace(/\D/g, "").slice(0, 19);
+            cardNumber.value = digits.replace(/(.{4})/g, "$1 ").trim();
         });
     }
 
     if (cardExpiry) {
         cardExpiry.addEventListener("input", () => {
-            let value = cardExpiry.value
-                .replace(/\D/g, "")
-                .slice(0, 4);
+            let value = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
 
-            if (value.length >= 3) {
+            if (value.length > 2) {
                 value = value.slice(0, 2) + "/" + value.slice(2);
             }
 
@@ -383,307 +243,123 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (cardCvv) {
         cardCvv.addEventListener("input", () => {
-            cardCvv.value = cardCvv.value
-                .replace(/\D/g, "")
-                .slice(0, 4);
+            cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 4);
         });
     }
 
-
-    /* =====================================================
-       VALIDAR VALIDADE DO CARTÃO
-       ===================================================== */
-
-    function validateExpiry() {
-        if (!cardExpiry) return false;
-
-        const value = cardExpiry.value.trim();
-
-        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(value)) {
-            return false;
+    if (!cart.length) {
+        showFeedback("Seu carrinho está vazio. Volte ao delivery e escolha seus produtos.");
+        if (form) {
+            form.querySelectorAll("button, input, select").forEach(element => {
+                element.disabled = true;
+            });
         }
-
-        const [month, year] = value.split("/").map(Number);
-
-        const now = new Date();
-        const currentMonth = now.getMonth() + 1;
-        const currentYear = now.getFullYear() % 100;
-
-        if (year < currentYear) {
-            return false;
-        }
-
-        if (year === currentYear && month < currentMonth) {
-            return false;
-        }
-
-        return true;
+        renderSummary();
+        return;
     }
 
+    renderSummary();
+    updatePaymentMethod();
 
-    /* =====================================================
-       VALIDAR DADOS FICTÍCIOS DO CARTÃO
-       ===================================================== */
-
-    function validateCard() {
-        if (!cardHolder || !cardNumber || !cardExpiry || !cardCvv) {
-            showFeedback("Não foi possível localizar os campos do cartão.");
-            return false;
-        }
-
-        const holder = cardHolder.value.trim();
-        const number = cardNumber.value.replace(/\D/g, "");
-        const cvv = cardCvv.value.trim();
-
-        if (holder.length < 3) {
-            showFeedback("Informe o nome fictício do titular do cartão.");
-            cardHolder.focus();
-            return false;
-        }
-
-        if (number.length < 13 || number.length > 16) {
-            showFeedback("Confira o número fictício do cartão.");
-            cardNumber.focus();
-            return false;
-        }
-
-        if (!validateExpiry()) {
-            showFeedback("Informe uma validade correta para a simulação.");
-            cardExpiry.focus();
-            return false;
-        }
-
-        if (!/^\d{3,4}$/.test(cvv)) {
-            showFeedback("Confira o código de segurança fictício.");
-            cardCvv.focus();
-            return false;
-        }
-
-        return true;
-    }
-
-
-    /* =====================================================
-       NOME DA FORMA DE PAGAMENTO
-       ===================================================== */
-
-    function getPaymentName(value) {
-        const methods = {
-            PIX: "Pix",
-            CARTAO_CREDITO: "Cartão de crédito",
-            CARTAO_DEBITO: "Cartão de débito"
-        };
-
-        return methods[value] || "Não informado";
-    }
-
-
-    /* =====================================================
-       SELECIONAR FORMA DE PAGAMENTO
-       ===================================================== */
-
-    paymentOptions.forEach((option) => {
-        option.addEventListener("change", () => {
-            updatePaymentDetails();
-
-            try {
-                localStorage.setItem(PAYMENT_KEY, option.value);
-            } catch (error) {
-                console.error("Erro ao salvar forma de pagamento:", error);
-            }
-        });
-    });
-
-
-    /* =====================================================
-       RECUPERAR FORMA DE PAGAMENTO
-       ===================================================== */
-
-    function restorePaymentMethod() {
-        try {
-            const savedPayment = localStorage.getItem(PAYMENT_KEY);
-
-            if (!savedPayment) {
-                return;
-            }
-
-            const option = Array.from(paymentOptions).find(
-                (item) => item.value === savedPayment
-            );
-
-            if (option) {
-                option.checked = true;
-                updatePaymentDetails();
-            }
-
-        } catch (error) {
-            console.error("Erro ao recuperar forma de pagamento:", error);
-        }
-    }
-
-
-    /* =====================================================
-       VALIDAR FORMA DE PAGAMENTO
-       ===================================================== */
-
-    function validatePayment() {
-        const selected = document.querySelector(
-            'input[name="pagamento"]:checked'
-        );
-
-        if (!selected) {
-            showFeedback("Selecione uma forma de pagamento.");
-            return false;
-        }
-
-        const validMethods = [
-            "PIX",
-            "CARTAO_CREDITO",
-            "CARTAO_DEBITO"
-        ];
-
-        if (!validMethods.includes(selected.value)) {
-            showFeedback("Forma de pagamento inválida.");
-            return false;
-        }
-
-        if (
-            selected.value === "CARTAO_CREDITO" ||
-            selected.value === "CARTAO_DEBITO"
-        ) {
-            return validateCard();
-        }
-
-        return true;
-    }
-
-
-    /* =====================================================
-       FEEDBACK
-       ===================================================== */
-
-    function showFeedback(message) {
-        if (!feedback) return;
-
-        feedback.textContent = message;
-        feedback.hidden = false;
-
-        feedback.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    }
-
-
-    /* =====================================================
-       CONFIRMAR PEDIDO
-       ===================================================== */
-
-    if (paymentForm) {
-        paymentForm.addEventListener("submit", (event) => {
+    if (form) {
+        form.addEventListener("submit", async event => {
             event.preventDefault();
 
-            const cart = getCart();
-
-            if (cart.length === 0) {
-                showFeedback(
-                    "Seu pedido está vazio. Volte ao delivery e adicione produtos."
-                );
+            if (!cart.length) {
+                showFeedback("Seu carrinho está vazio.");
                 return;
             }
 
-            if (!validatePayment()) {
+            const method = getSelectedPayment();
+
+            if (!method) {
+                showFeedback("Selecione uma forma de pagamento.");
                 return;
             }
 
-            const selected = document.querySelector(
-                'input[name="pagamento"]:checked'
+            if (!validateCard(method)) return;
+
+            if (!csrfToken || !csrfHeader) {
+                showFeedback("Token de segurança não encontrado. Atualize a página e tente novamente.");
+                return;
+            }
+
+            const submitButton = form.querySelector(
+                'button[type="submit"], input[type="submit"]'
             );
 
-            const subtotal = calculateSubtotal(cart);
-            const deliveryFee = DELIVERY_FEE;
-            const total = calculateTotal(subtotal);
-
-            const orderData = {
-                products: cart,
-                subtotal: subtotal,
-                deliveryFee: deliveryFee,
-                total: total,
-                paymentMethod: selected.value,
-                paymentName: getPaymentName(selected.value),
-                installments: selected.value === "CARTAO_CREDITO"
-                    ? Number(installmentsSelect.value)
-                    : 1,
-                status: "AGUARDANDO_PAGAMENTO"
-            };
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.dataset.originalText =
+                    submitButton.textContent || submitButton.value || "";
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = "Registrando pedido...";
+                } else {
+                    submitButton.textContent = "Registrando pedido...";
+                }
+            }
 
             try {
-                localStorage.setItem(PAYMENT_KEY, selected.value);
+                const result = await saveOrder(method);
 
-                // Não salvar número, validade ou CVV do cartão.
+                const orderData = {
+                    pedidoId: result.pedidoId,
+                    itens: cart,
+                    subtotal: calculateSubtotal(),
+                    taxaEntrega: DELIVERY_FEE,
+                    total: calculateSubtotal() + DELIVERY_FEE,
+                    formaPagamento: method,
+                    nomePagamento: getPaymentName(method),
+                    status: result.status || "AGUARDANDO_PAGAMENTO"
+                };
+
                 localStorage.setItem(
                     FINAL_ORDER_KEY,
                     JSON.stringify(orderData)
                 );
 
-            } catch (error) {
-                console.error("Erro ao salvar pedido:", error);
-                showFeedback("Não foi possível salvar seu pedido.");
-                return;
-            }
+                localStorage.setItem(
+                    PAYMENT_KEY,
+                    JSON.stringify({
+                        formaPagamento: method,
+                        pedidoId: result.pedidoId
+                    })
+                );
 
-            switch (selected.value) {
-                case "PIX":
-                    generatePixQRCode();
+                localStorage.removeItem(CART_KEY);
 
-                    showFeedback(
-                        "QR Code demonstrativo gerado! " +
-                        "Esta simulação não realiza transferências Pix reais."
-                    );
-                    break;
+                showFeedback(
+                    `Pedido #${result.pedidoId} registrado com sucesso!`,
+                    "success"
+                );
 
-                case "CARTAO_CREDITO": {
-                    const parcelas = Number(installmentsSelect.value);
+                form.reset();
 
-                    showFeedback(
-                        `Cartão de crédito selecionado! ` +
-                        `Simulação em ${parcelas}x. ` +
-                        `O processamento dependerá de uma integração segura.`
-                    );
-                    break;
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    if (submitButton.tagName === "INPUT") {
+                        submitButton.value = "Pedido registrado";
+                    } else {
+                        submitButton.textContent = "Pedido registrado";
+                    }
                 }
 
-                case "CARTAO_DEBITO":
-                    showFeedback(
-                        "Cartão de débito selecionado! " +
-                        "Pagamento à vista registrado na simulação. " +
-                        "O processamento dependerá de uma integração segura."
-                    );
-                    break;
-            }
+                cart = [];
+                renderSummary();
 
-            // Limpa os campos após a confirmação.
-            if (
-                selected.value === "CARTAO_CREDITO" ||
-                selected.value === "CARTAO_DEBITO"
-            ) {
-                [cardHolder, cardNumber, cardExpiry, cardCvv].forEach((field) => {
-                    if (field) {
-                        field.value = "";
+                // Não armazenamos número, validade ou CVV do cartão.
+            } catch (error) {
+                showFeedback(error.message || "Erro ao registrar o pedido.");
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    if (submitButton.tagName === "INPUT") {
+                        submitButton.value = submitButton.dataset.originalText;
+                    } else {
+                        submitButton.textContent = submitButton.dataset.originalText;
                     }
-                });
+                }
             }
         });
     }
-
-
-    /* =====================================================
-       INICIALIZAÇÃO
-       ===================================================== */
-
-    setCardFieldsEnabled(false);
-
-    updateSummary();
-    restorePaymentMethod();
-
 });

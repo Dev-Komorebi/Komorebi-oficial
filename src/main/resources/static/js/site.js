@@ -45,14 +45,20 @@ document.addEventListener("DOMContentLoaded", () => {
       return parsedCart
           .filter((item) =>
               item &&
+              Number.isInteger(Number(item.id)) &&
+              Number(item.id) > 0 &&
               typeof item.name === "string" &&
               Number.isFinite(Number(item.price)) &&
               Number(item.price) >= 0
           )
           .map((item) => ({
+            id: Number(item.id),
             name: item.name,
             price: Number(item.price),
-            quantity: Math.max(1, Math.floor(Number(item.quantity) || 1))
+            quantity: Math.max(
+                1,
+                Math.floor(Number(item.quantity) || 1)
+            )
           }));
 
     } catch (error) {
@@ -115,9 +121,8 @@ document.addEventListener("DOMContentLoaded", () => {
     cartCount.textContent = totalItems;
     cartTotal.textContent = formatCurrency(subtotal);
 
-    /* CARRINHO VAZIO */
-
     if (cart.length === 0) {
+
       const emptyMessage = document.createElement("p");
 
       emptyMessage.className = "cart-empty";
@@ -133,8 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const itemContainer = document.createElement("div");
         itemContainer.className = "cart-item";
 
-        /* INFORMAÇÕES DO PRODUTO */
-
         const itemInfo = document.createElement("div");
         itemInfo.className = "cart-item-info";
 
@@ -148,9 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         itemInfo.appendChild(itemName);
         itemInfo.appendChild(itemPrice);
-
-
-        /* CONTROLES DE QUANTIDADE */
 
         const controls = document.createElement("div");
         controls.className = "cart-item-controls";
@@ -188,9 +188,6 @@ document.addEventListener("DOMContentLoaded", () => {
         quantityControls.appendChild(quantity);
         quantityControls.appendChild(increaseButton);
 
-
-        /* REMOVER PRODUTO */
-
         const removeButton = document.createElement("button");
         removeButton.type = "button";
         removeButton.className = "remove-item";
@@ -200,9 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         controls.appendChild(quantityControls);
         controls.appendChild(removeButton);
-
-
-        /* SUBTOTAL DO PRODUTO */
 
         const itemSubtotal = document.createElement("strong");
         itemSubtotal.className = "cart-item-subtotal";
@@ -217,11 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
         orderItems.appendChild(itemContainer);
 
       });
-
     }
-
-
-    /* BOTÃO DE FINALIZAÇÃO */
 
     if (checkoutButton) {
       checkoutButton.setAttribute(
@@ -234,7 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
           cart.length === 0
       );
     }
-
   }
 
 
@@ -252,29 +241,31 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const id = Number(product.dataset.id);
       const name = product.dataset.product;
       const price = Number(product.dataset.price);
 
       if (
+          !Number.isInteger(id) ||
+          id <= 0 ||
           !name ||
           !Number.isFinite(price) ||
           price < 0
       ) {
-        alert("Não foi possível adicionar este produto.");
+        alert("Não foi possível adicionar este produto. Verifique o cadastro no banco de dados.");
         return;
       }
 
       const cart = getCart();
 
-      const existingItem = cart.find((item) =>
-          item.name === name && item.price === price
-      );
+      const existingItem = cart.find((item) => item.id === id);
 
       if (existingItem) {
         existingItem.quantity += 1;
 
       } else {
         cart.push({
+          id: id,
           name: name,
           price: price,
           quantity: 1
@@ -286,8 +277,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       renderCart();
-
-      /* FEEDBACK VISUAL */
 
       button.classList.add("added");
       button.textContent = "✓";
@@ -388,9 +377,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
-
-      /* ESCONDER CATEGORIAS SEM RESULTADOS */
-
       sections.forEach((section) => {
 
         const visibleProducts = section.querySelectorAll(
@@ -439,7 +425,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (cart.length === 0) {
         event.preventDefault();
-
         alert("Adicione pelo menos um produto antes de continuar.");
       }
 

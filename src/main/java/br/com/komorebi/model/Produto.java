@@ -2,6 +2,7 @@
 package br.com.komorebi.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,8 +26,14 @@ public class Produto {
     @Column(length = 100)
     private String categoria;
 
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal preco;
+
     @Column(nullable = false)
-    private Boolean disponivel;
+    private Integer quantidadeEstoque = 0;
+
+    @Column(nullable = false)
+    private Boolean disponivel = true;
 
     @OneToMany(mappedBy = "produto")
     private List<ItemPedido> itens = new ArrayList<>();
@@ -72,6 +79,22 @@ public class Produto {
 
     public void setCategoria(String categoria) {
         this.categoria = categoria;
+    }
+
+    public BigDecimal getPreco() {
+        return preco;
+    }
+
+    public void setPreco(BigDecimal preco) {
+        this.preco = preco;
+    }
+
+    public Integer getQuantidadeEstoque() {
+        return quantidadeEstoque;
+    }
+
+    public void setQuantidadeEstoque(Integer quantidadeEstoque) {
+        this.quantidadeEstoque = quantidadeEstoque;
     }
 
     public Boolean getDisponivel() {

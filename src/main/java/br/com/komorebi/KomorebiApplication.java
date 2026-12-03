@@ -1,3 +1,4 @@
+
 package br.com.komorebi;
 
 import org.springframework.boot.SpringApplication;
@@ -9,5 +10,4 @@ public class KomorebiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(KomorebiApplication.class, args);
 	}
-
 }
