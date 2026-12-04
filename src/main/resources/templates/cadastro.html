@@ -5,118 +5,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie sua conta de cliente no Komorebi.">
 
     <title>Cadastro | Komorebi</title>
 
+    <link rel="icon" th:href="@{/img/logo.png}" type="image/png">
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS do projeto -->
+    <link th:href="@{/css/theme.css}" rel="stylesheet">
+    <link th:href="@{/css/cadastro.css}" rel="stylesheet">
 </head>
 
 <body>
 
-<main class="container py-5">
+<!-- CABEÇALHO -->
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+        <div class="container-fluid">
 
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-9 col-lg-7">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img class="brand-logo"
+                     th:src="@{/img/logo.png}"
+                     alt="Logo Komorebi">
 
-            <div class="text-center mb-4">
-                <h1>Komorebi</h1>
-                <p>Crie sua conta para fazer seus pedidos.</p>
-            </div>
+                <span class="ms-3">
+                    <span class="brand-title d-block">Komorebi</span>
+                    <span class="brand-sub d-block">
+                        O Japão clássico no seu paladar
+                    </span>
+                </span>
+            </a>
 
-            <div class="card p-4">
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                <h2 class="text-center mb-4">Criar conta</h2>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
 
-                <div th:if="${erro}" class="alert alert-danger"
-                     th:text="${erro}"></div>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">Home</a>
+                    </li>
 
-                <div th:if="${sucesso}" class="alert alert-success"
-                     th:text="${sucesso}"></div>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
+                    </li>
 
-                <form th:action="@{/cadastro}" th:object="${cliente}"
-                      method="post">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/contato}">Contato</a>
+                    </li>
 
-                    <div class="mb-3">
-                        <label for="nome" class="form-label">Nome completo</label>
-                        <input type="text" id="nome" th:field="*{nome}"
-                               class="form-control" maxlength="100" required>
-                    </div>
+                    <li class="nav-item">
+                        <a class="nav-link nav-order" th:href="@{/delivery}">
+                            Pedir agora
+                        </a>
+                    </li>
 
-                    <div class="mb-3">
-                        <label for="email" class="form-label">E-mail</label>
-                        <input type="email" id="email" th:field="*{email}"
-                               class="form-control" maxlength="150" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="senha" class="form-label">Senha</label>
-                        <input type="password" id="senha" th:field="*{senha}"
-                               class="form-control" minlength="8" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="cpf" class="form-label">CPF</label>
-                        <input type="text" id="cpf" th:field="*{cpf}"
-                               class="form-control" maxlength="14"
-                               placeholder="000.000.000-00" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="telefone" class="form-label">Telefone</label>
-                        <input type="tel" id="telefone"
-                               th:field="*{telefone}"
-                               class="form-control" maxlength="20">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="dataNascimento" class="form-label">
-                            Data de nascimento
-                        </label>
-                        <input type="date" id="dataNascimento"
-                               th:field="*{dataNascimento}"
-                               class="form-control">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="endereco" class="form-label">Endereço</label>
-                        <input type="text" id="endereco"
-                               th:field="*{endereco}"
-                               class="form-control" maxlength="200">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="bairro" class="form-label">Bairro</label>
-                        <input type="text" id="bairro" th:field="*{bairro}"
-                               class="form-control" maxlength="100">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="cidade" class="form-label">Cidade</label>
-                        <input type="text" id="cidade" th:field="*{cidade}"
-                               class="form-control" maxlength="100">
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100">
-                        Criar minha conta
-                    </button>
-
-                </form>
-
-                <div class="text-center mt-4">
-                    Já possui uma conta?
-                    <a th:href="@{/login}">Entrar</a>
-                </div>
-
+                </ul>
             </div>
         </div>
-    </div>
+    </nav>
+</header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<main class="register-page">
+
+    <section class="register-card">
+
+        <!-- FORMULÁRIO -->
+        <div class="register-form-side">
+
+            <img class="register-mark"
+                 th:src="@{/img/logo.png}"
+                 alt="Logo Komorebi">
+
+            <p class="eyebrow">Área do cliente</p>
+
+            <h1 class="register-title">Crie sua conta</h1>
+
+            <p class="register-subtitle">
+                Acompanhe pedidos e agilize suas próximas compras.
+            </p>
+
+            <!-- MENSAGEM DE ERRO -->
+            <div class="alert alert-danger"
+                 th:if="${erro}"
+                 th:text="${erro}">
+            </div>
+
+            <!-- CADASTRO -->
+            <form class="register-form"
+                  th:action="@{/cadastro}"
+                  th:object="${cliente}"
+                  method="post">
+
+                <div>
+                    <label class="form-label" for="nome">
+                        Nome completo
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="nome"
+                            type="text"
+                            th:field="*{nome}"
+                            autocomplete="name"
+                            maxlength="100"
+                            placeholder="Seu nome completo"
+                            required>
+                </div>
+
+                <div>
+                    <label class="form-label" for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="email"
+                            type="email"
+                            th:field="*{email}"
+                            autocomplete="email"
+                            maxlength="150"
+                            placeholder="voce@email.com"
+                            required>
+                </div>
+
+                <div>
+                    <label class="form-label" for="cpf">
+                        CPF
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="cpf"
+                            type="text"
+                            th:field="*{cpf}"
+                            inputmode="numeric"
+                            maxlength="14"
+                            placeholder="000.000.000-00"
+                            required>
+                </div>
+
+                <div>
+                    <label class="form-label" for="telefone">
+                        Telefone
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="telefone"
+                            type="tel"
+                            th:field="*{telefone}"
+                            autocomplete="tel"
+                            maxlength="20"
+                            placeholder="(00) 00000-0000">
+                </div>
+
+                <div>
+                    <label class="form-label" for="dataNascimento">
+                        Data de nascimento
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="dataNascimento"
+                            type="date"
+                            th:field="*{dataNascimento}">
+                </div>
+
+                <div>
+                    <label class="form-label" for="endereco">
+                        Endereço
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="endereco"
+                            type="text"
+                            th:field="*{endereco}"
+                            maxlength="200"
+                            placeholder="Rua e número">
+                </div>
+
+                <div>
+                    <label class="form-label" for="bairro">
+                        Bairro
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="bairro"
+                            type="text"
+                            th:field="*{bairro}"
+                            maxlength="100"
+                            placeholder="Seu bairro">
+                </div>
+
+                <div>
+                    <label class="form-label" for="cidade">
+                        Cidade
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="cidade"
+                            type="text"
+                            th:field="*{cidade}"
+                            maxlength="100"
+                            placeholder="Sua cidade">
+                </div>
+
+                <div>
+                    <label class="form-label" for="senha">
+                        Senha
+                    </label>
+
+                    <input
+                            class="form-control-register"
+                            id="senha"
+                            type="password"
+                            th:field="*{senha}"
+                            minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Mínimo de 8 caracteres"
+                            required>
+                </div>
+
+                <!-- TOKEN CSRF -->
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button class="btn-register-submit" type="submit">
+                    Criar conta
+                </button>
+
+            </form>
+
+            <!-- LINK PARA LOGIN -->
+            <p class="register-login-link mt-4">
+                Já tem uma conta?
+                <a class="link-login" th:href="@{/login}">
+                    Entrar
+                </a>
+            </p>
+
+            <!-- TERMOS -->
+            <p class="register-footer-text mt-4">
+                Ao continuar, você concorda com os
+                <a class="footer-link" th:href="@{/termos}">
+                    Termos de Uso
+                </a>.
+            </p>
+
+        </div>
+
+        <!-- IMAGEM LATERAL -->
+        <div class="register-image-side">
+
+            <img th:src="@{/img/transferir.jpg}"
+                 alt="Prato japonês do Komorebi">
+
+            <div class="image-caption">
+                <h2>Seu pedido, do seu jeito.</h2>
+
+                <p>
+                    Salve seus dados e tenha uma experiência mais rápida.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
+<!-- RODAPÉ -->
+<footer class="site-footer">
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            <strong>Komorebi</strong>
+
+            <span>
+                © <span data-current-year></span> —
+                Culinária japonesa com tradição.
+            </span>
+        </div>
+
+        <div class="footer-links">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/cardapio}">Cardápio</a>
+            <a th:href="@{/delivery}">Delivery</a>
+            <a th:href="@{/contato}">Contato</a>
+            <a th:href="@{/termos}">Termos</a>
+        </div>
+
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/site.js}"></script>
 
 </body>
 </html>

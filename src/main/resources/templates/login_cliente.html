@@ -1,42 +1,120 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Crie sua conta de cliente no Komorebi.">
-  <title>Área do Cliente | Komorebi</title>
-  <link rel="icon" href="../static/img/logo.png" type="image/png">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link href="../static/css/theme.css?v=8" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Entrar | Komorebi</title>
+
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <link rel="stylesheet" th:href="@{/css/login_cliente.css}">
 </head>
+
 <body>
-  <header class="site-header"><nav class="navbar navbar-expand-lg" aria-label="Navegação principal"><div class="container-fluid"><a class="navbar-brand d-flex align-items-center" href="index.html"><img class="brand-logo" src="../static/img/logo.png" alt="Logo Komorebi"><span class="ms-3"><span class="brand-title d-block">Komorebi</span><span class="brand-sub d-block">O Japão clássico no seu paladar</span></span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li><li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li><li class="nav-item"><a class="nav-link nav-order" href="delivery.html">Pedir agora</a></li></ul></div></div></nav></header>
 
-  <main class="register-page">
-    <section class="register-card">
-      <div class="register-form-side">
-        <img class="register-mark" src="../static/img/logo.png" alt="">
-        <p class="eyebrow">Área do cliente</p>
-        <h1 class="register-title">Crie sua conta</h1>
-        <p class="register-subtitle">Acompanhe pedidos e agilize suas próximas compras.</p>
-        <form class="register-form demo-form">
-          <div><label class="form-label" for="nome">Nome completo</label><input class="form-control-register" id="nome" name="nome" autocomplete="name" required placeholder="Seu nome"></div>
-          <div><label class="form-label" for="email">E-mail</label><input class="form-control-register" id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></div>
-          <div><label class="form-label" for="data_nascimento">Data de nascimento</label><input class="form-control-register" id="data_nascimento" name="data_nascimento" type="date" data-validate="past-date" required></div>
-          <div><label class="form-label" for="senha">Senha</label><input class="form-control-register" id="senha" name="senha" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres"></div>
-          <button class="btn-register-submit" type="submit">Criar conta</button>
-          <div class="form-feedback" role="status">Cadastro validado para demonstração. Conecte a página ao backend para criar contas reais.</div>
-        </form>
-        <p class="register-login-link mt-4">Já tem uma conta? <a class="link-login" href="#">Entrar</a></p>
-        <p class="register-footer-text mt-4">Ao continuar, você concorda com os <a class="footer-link" href="#">Termos de Uso</a> e a <a class="footer-link" href="#">Política de Privacidade</a>.</p>
+<main class="login-cliente-page">
+
+  <section class="login-cliente-card">
+
+    <div class="login-cliente-form-side">
+
+      <a th:href="@{/}" class="login-cliente-mark">
+        KOMOREBI
+      </a>
+
+      <p class="login-cliente-eyebrow">
+        BEM-VINDO DE VOLTA
+      </p>
+
+      <h1 class="login-cliente-title">
+        Entre na sua conta
+      </h1>
+
+      <p class="login-cliente-subtitle">
+        Acesse sua conta para continuar sua experiência.
+      </p>
+
+      <div th:if="${param.erro}" class="login-cliente-alert error">
+        E-mail ou senha incorretos.
       </div>
-      <div class="register-image-side"><img src="../static/img/transferir.jpg" alt="Prato japonês do Komorebi"><div class="image-caption"><h2>Seu pedido, do seu jeito.</h2><p>Salve seus dados e tenha uma experiência mais rápida.</p></div></div>
-    </section>
-  </main>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong>Komorebi</strong><span>© <span data-current-year></span> — Culinária japonesa com tradição.</span></div><div class="footer-links"><a href="index.html">Home</a><a href="cardapio.html">Cardápio</a><a href="delivery.html">Delivery</a><a href="contato.html">Contato</a><a href="termos.html">Termos</a></div></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/site.js?v=5"></script>
+      <div th:if="${param.logout}" class="login-cliente-alert success">
+        Você saiu da sua conta.
+      </div>
+
+      <div th:if="${sucesso}" class="login-cliente-alert success"
+           th:text="${sucesso}">
+      </div>
+
+      <form th:action="@{/login}" method="post"
+            class="login-cliente-form">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+
+          <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Digite seu e-mail"
+                  autocomplete="username"
+                  required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+
+          <input
+                  type="password"
+                  id="senha"
+                  name="senha"
+                  placeholder="Digite sua senha"
+                  autocomplete="current-password"
+                  required>
+        </div>
+
+        <button type="submit" class="login-cliente-submit">
+          Entrar
+        </button>
+
+      </form>
+
+      <div class="login-cliente-links">
+        <p>
+          Ainda não tem uma conta?
+          <a th:href="@{/cadastro}">Cadastre-se</a>
+        </p>
+
+        <a th:href="@{/}" class="back-home">
+          Voltar ao início
+        </a>
+      </div>
+
+    </div>
+
+    <div class="login-cliente-image-side">
+
+      <div class="login-cliente-image-caption">
+        <span>日本料理</span>
+
+        <h2>O Japão clássico<br>no seu paladar.</h2>
+
+        <p>
+          Uma experiência especial começa aqui.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
 </body>
 </html>

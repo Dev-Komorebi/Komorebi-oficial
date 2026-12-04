@@ -3,7 +3,8 @@ package br.com.komorebi.service;
 
 import br.com.komorebi.model.Cliente;
 import br.com.komorebi.repository.ClienteRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,20 +17,29 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
     private final CpfCriptografiaService cpfCriptografiaService;
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
     public ClienteService(
             ClienteRepository clienteRepository,
-            CpfCriptografiaService cpfCriptografiaService) {
+            CpfCriptografiaService cpfCriptografiaService,
+            PasswordEncoder passwordEncoder) {
 
         this.clienteRepository = clienteRepository;
         this.cpfCriptografiaService = cpfCriptografiaService;
-        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.passwordEncoder = passwordEncoder;
     }
 
     // CADASTRAR CLIENTE
     @Transactional
     public Cliente cadastrar(Cliente cliente) {
+
+        if (cliente == null) {
+            throw new IllegalArgumentException("Dados do cliente não informados.");
+        }
+
+        if (cliente.getNome() == null || cliente.getNome().isBlank()) {
+            throw new IllegalArgumentException("Informe o nome.");
+        }
 
         if (cliente.getEmail() == null || cliente.getEmail().isBlank()) {
             throw new IllegalArgumentException("Informe o e-mail.");
@@ -43,7 +53,17 @@ public class ClienteService {
             throw new IllegalArgumentException("Informe o CPF.");
         }
 
-        String email = cliente.getEmail().trim().toLowerCase(Locale.ROOT);
+        String senhaOriginal = cliente.getSenha();
+
+        if (senhaOriginal.length() < 8) {
+            throw new IllegalArgumentException(
+                    "A senha precisa ter pelo menos 8 caracteres."
+            );
+        }
+
+        String email = cliente.getEmail()
+                .trim()
+                .toLowerCase(Locale.ROOT);
 
         if (clienteRepository.existsByEmail(email)) {
             throw new IllegalArgumentException(
@@ -52,7 +72,6 @@ public class ClienteService {
         }
 
         String cpfOriginal = cliente.getCpf();
-
         String cpfHash = cpfCriptografiaService.gerarHashBusca(cpfOriginal);
 
         if (clienteRepository.existsByCpfBusca(cpfHash)) {
@@ -61,27 +80,44 @@ public class ClienteService {
             );
         }
 
-        cliente.setCpf(cpfCriptografiaService.criptografar(cpfOriginal));
-        cliente.setCpfBusca(cpfHash);
-        cliente.setSenha(passwordEncoder.encode(cliente.getSenha()));
+        // Normaliza o e-mail
         cliente.setEmail(email);
 
-        return clienteRepository.save(cliente);
+        // Protege o CPF
+        cliente.setCpf(
+                cpfCriptografiaService.criptografar(cpfOriginal)
+        );
+
+        cliente.setCpfBusca(cpfHash);
+
+        // Criptografa a senha uma única vez com BCrypt
+        cliente.setSenha(
+                passwordEncoder.encode(senhaOriginal)
+        );
+
+        // Todo cadastro novo começa como CLIENTE
+        cliente.setTipoUsuario("CLIENTE");
+
+        return clienteRepository.saveAndFlush(cliente);
     }
 
     // BUSCAR CLIENTE PELO E-MAIL
+    @Transactional(readOnly = true)
     public Optional<Cliente> buscarPorEmail(String email) {
 
         if (email == null || email.isBlank()) {
             return Optional.empty();
         }
 
-        return clienteRepository.findByEmail(
-                email.trim().toLowerCase(Locale.ROOT)
-        );
+        String emailNormalizado = email
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        return clienteRepository.findByEmail(emailNormalizado);
     }
 
     // BUSCAR CLIENTE PELO CPF
+    @Transactional(readOnly = true)
     public Optional<Cliente> buscarPorCpf(String cpf) {
 
         if (cpf == null || cpf.isBlank()) {
@@ -93,32 +129,39 @@ public class ClienteService {
         return clienteRepository.findByCpfBusca(cpfHash);
     }
 
-    // RECUPERAR CPF ORIGINAL
+    // RECUPERAR CPF
     public String recuperarCpf(String cpfCriptografado) {
+
+        if (cpfCriptografado == null || cpfCriptografado.isBlank()) {
+            return "";
+        }
+
         return cpfCriptografiaService.descriptografar(cpfCriptografado);
     }
 
     // VERIFICAR SENHA
     public boolean verificarSenha(
             String senhaDigitada,
-            String senhaCriptografada) {
+            String senhaArmazenada) {
 
-        if (senhaDigitada == null || senhaCriptografada == null) {
+        if (senhaDigitada == null || senhaArmazenada == null) {
             return false;
         }
 
         return passwordEncoder.matches(
                 senhaDigitada,
-                senhaCriptografada
+                senhaArmazenada
         );
     }
 
     // LISTAR CLIENTES
+    @Transactional(readOnly = true)
     public List<Cliente> listarTodos() {
         return clienteRepository.findAll();
     }
 
     // BUSCAR CLIENTE PELO ID
+    @Transactional(readOnly = true)
     public Optional<Cliente> buscarPorId(Long id) {
         return clienteRepository.findById(id);
     }

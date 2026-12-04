@@ -1,0 +1,446 @@
+
+/* =========================================================
+   CADASTRO - KOMOREBI
+   IDENTIDADE VISUAL OFICIAL
+   ========================================================= */
+
+/* PÁGINA */
+
+.register-page {
+    min-height: 75vh;
+    padding: 65px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+            radial-gradient(circle at 15% 10%, rgba(139, 30, 36, 0.18), transparent 28%),
+            radial-gradient(circle at 85% 90%, rgba(196, 154, 74, 0.10), transparent 25%),
+            linear-gradient(135deg, #171514, #251b18 50%, #171515);
+}
+
+/* CARD PRINCIPAL */
+
+.register-card {
+    width: 100%;
+    max-width: 1150px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #29211d, #1a1715);
+
+    border: 1px solid rgba(196, 154, 74, 0.4);
+    border-radius: 18px;
+
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+}
+
+/* LADO DO FORMULÁRIO */
+
+.register-form-side {
+    padding: 48px 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* LOGO */
+
+.register-mark {
+    width: 68px;
+    height: 68px;
+
+    object-fit: contain;
+    margin-bottom: 22px;
+}
+
+/* TÍTULOS */
+
+.register-form-side .eyebrow {
+    margin-bottom: 10px;
+
+    color: var(--dourado);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.register-title {
+    margin-bottom: 12px;
+
+    color: var(--dourado-claro);
+    font-size: clamp(1.9rem, 4vw, 2.3rem);
+    font-weight: 700;
+}
+
+.register-subtitle {
+    margin-bottom: 28px;
+
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* FORMULÁRIO */
+
+.register-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 16px;
+}
+
+.register-form > div {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* CAMPOS QUE OCUPAM A LINHA TODA */
+
+.register-form > div:nth-child(1),
+.register-form > div:nth-child(2),
+.register-form > div:nth-child(9) {
+    grid-column: 1 / -1;
+}
+
+/* LABELS */
+
+.register-form .form-label {
+    margin: 0;
+
+    color: var(--creme-escuro);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* INPUTS */
+
+.register-form .form-control-register {
+    width: 100%;
+    min-height: 47px;
+
+    padding: 11px 14px;
+
+    background: #171514;
+
+    border: 1px solid rgba(196, 154, 74, 0.35);
+    border-radius: 9px;
+
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 0.92rem;
+
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.register-form .form-control-register::placeholder {
+    color: #918675;
+}
+
+.register-form .form-control-register:focus {
+    background: #211c19;
+
+    border-color: var(--dourado);
+
+    box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.15);
+}
+
+/* CAMPO DE DATA */
+
+.register-form input[type="date"] {
+    color-scheme: dark;
+}
+
+/* BOTÃO CADASTRAR */
+
+.btn-register-submit {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-height: 50px;
+
+    margin-top: 10px;
+    padding: 13px 20px;
+
+    background: linear-gradient(
+            135deg,
+            var(--vermelho),
+            var(--vermelho-escuro)
+    );
+
+    border: 1px solid var(--dourado);
+    border-radius: 50px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 6px 18px rgba(139, 30, 36, 0.25);
+}
+
+.btn-register-submit:hover {
+    background: linear-gradient(
+            135deg,
+            var(--dourado),
+            #9c712e
+    );
+
+    color: var(--preto);
+    transform: translateY(-3px);
+}
+
+/* MENSAGEM DE ERRO */
+
+.register-form-side .alert {
+    margin-bottom: 22px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.register-form-side .alert-danger {
+    color: #ffaaaa;
+    background: rgba(160, 55, 55, 0.15);
+    border: 1px solid rgba(145, 71, 71, 0.8);
+}
+
+/* LINK PARA LOGIN */
+
+.register-login-link {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.link-login {
+    color: var(--dourado-claro);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.link-login:hover {
+    color: var(--dourado);
+    text-decoration: underline;
+}
+
+/* TERMOS DE USO */
+
+.register-footer-text {
+    color: var(--texto-secundario);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.footer-link {
+    color: var(--dourado-claro);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--dourado);
+    text-decoration: underline;
+}
+
+/* IMAGEM LATERAL */
+
+.register-image-side {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+
+    background: var(--carvao);
+}
+
+.register-image-side img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* SOMBRA SOBRE A IMAGEM */
+
+.register-image-side::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            to top,
+            rgba(18, 18, 18, 0.95),
+            rgba(18, 18, 18, 0.05) 75%
+    );
+}
+
+/* TEXTO SOBRE A IMAGEM */
+
+.image-caption {
+    position: absolute;
+    z-index: 1;
+
+    left: 40px;
+    right: 35px;
+    bottom: 45px;
+
+    color: var(--texto);
+}
+
+.image-caption h2 {
+    margin-bottom: 12px;
+
+    color: var(--dourado-claro);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.image-caption p {
+    margin: 0;
+
+    color: var(--creme-escuro);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* RODAPÉ */
+
+.site-footer {
+    padding: 28px 5%;
+
+    background: linear-gradient(
+            135deg,
+            var(--vinho),
+            var(--preto)
+    );
+
+    border-top: 1px solid rgba(196, 154, 74, 0.25);
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.footer-brand strong {
+    color: var(--dourado-claro);
+    font-size: 1.2rem;
+}
+
+.footer-brand span {
+    color: var(--texto-secundario);
+    font-size: 0.82rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--creme-escuro);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: var(--dourado-claro);
+}
+
+/* RESPONSIVIDADE - TABLET */
+
+@media (max-width: 991px) {
+
+    .register-card {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+    }
+
+    .register-image-side {
+        min-height: 300px;
+        grid-row: 1;
+    }
+
+    .register-form-side {
+        padding: 40px;
+    }
+}
+
+/* RESPONSIVIDADE - CELULAR */
+
+@media (max-width: 576px) {
+
+    .register-page {
+        padding: 25px 12px;
+    }
+
+    .register-form-side {
+        padding: 30px 22px;
+    }
+
+    .register-form {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .register-form > div {
+        grid-column: 1 / -1;
+    }
+
+    .register-title {
+        font-size: 1.75rem;
+    }
+
+    .register-image-side {
+        min-height: 230px;
+    }
+
+    .image-caption {
+        left: 22px;
+        right: 22px;
+        bottom: 22px;
+    }
+
+    .image-caption h2 {
+        font-size: 1.5rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 14px;
+    }
+}

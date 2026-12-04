@@ -1,0 +1,81 @@
+
+/* TERMOS DE USO - KOMOREBI */
+
+.legal-content {
+    width: min(100% - 40px, 1000px);
+    margin: 20px auto 80px;
+    padding: 42px 48px;
+    background: linear-gradient(145deg, #29211d, #1a1715);
+    border: 1px solid rgba(196, 154, 74, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    color: var(--texto);
+}
+
+.legal-updated {
+    color: var(--dourado-claro);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(196, 154, 74, 0.25);
+}
+
+.legal-content section {
+    margin-bottom: 28px;
+}
+
+.legal-content section:last-child {
+    margin-bottom: 0;
+}
+
+.legal-content h2 {
+    color: var(--dourado-claro);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.legal-content p,
+.legal-content li {
+    color: var(--texto-secundario);
+    font-size: 0.96rem;
+    line-height: 1.9;
+}
+
+.legal-content ul {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+.legal-content li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
+
+.legal-content a {
+    color: var(--dourado-claro);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.legal-content a:hover {
+    color: var(--dourado);
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .legal-content {
+        width: calc(100% - 28px);
+        margin: 15px auto 50px;
+        padding: 28px 22px;
+    }
+
+    .legal-content h2 {
+        font-size: 1.05rem;
+    }
+
+    .legal-content p,
+    .legal-content li {
+        font-size: 0.9rem;
+    }
+}
