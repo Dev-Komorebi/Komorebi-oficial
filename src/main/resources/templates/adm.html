@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,28 +62,36 @@
       <article class="adm-card">
         <div class="adm-card-icon">🍱</div>
         <h3>Produtos cadastrados</h3>
-        <p class="adm-number" th:text="${totalProdutos}">0</p>
+        <p class="adm-number"
+           id="total-produtos"
+           th:text="${totalProdutos}">0</p>
         <span>Produtos no cardápio</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">👥</div>
         <h3>Clientes cadastrados</h3>
-        <p class="adm-number" th:text="${totalClientes}">0</p>
+        <p class="adm-number"
+           id="total-clientes"
+           th:text="${totalClientes}">0</p>
         <span>Clientes registrados</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">🛍️</div>
         <h3>Total de pedidos</h3>
-        <p class="adm-number" th:text="${totalPedidos}">0</p>
+        <p class="adm-number"
+           id="total-pedidos"
+           th:text="${totalPedidos}">0</p>
         <span>Pedidos registrados</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">⚠️</div>
         <h3>Estoque baixo</h3>
-        <p class="adm-number" th:text="${totalEstoqueBaixo}">0</p>
+        <p class="adm-number"
+           id="total-estoque-baixo"
+           th:text="${totalEstoqueBaixo}">0</p>
         <span>Produtos com até 5 unidades</span>
       </article>
 
@@ -115,7 +124,8 @@
     </div>
 
     <div class="adm-stock-alert"
-         th:if="${totalEstoqueBaixo > 0}">
+         id="alerta-estoque-baixo"
+         th:hidden="${totalEstoqueBaixo == 0}">
       Atenção! Existem produtos com estoque baixo ou zerado.
       Confira a tabela abaixo.
     </div>
@@ -147,15 +157,13 @@
             Produto
           </td>
 
-          <td th:text="${produto.categoria}">
-            Pratos
-          </td>
+          <td th:text="${produto.categoria}">Pratos</td>
 
           <td>
             R$
             <span th:text="${#numbers.formatDecimal(produto.preco, 1, 2)}">
-                                0,00
-                            </span>
+                            0,00
+                        </span>
           </td>
 
           <td th:text="${produto.quantidadeEstoque != null ? produto.quantidadeEstoque : 0}">
@@ -164,20 +172,20 @@
 
           <td>
 
-                            <span class="adm-stock-status adm-stock-empty"
-                                  th:if="${produto.quantidadeEstoque == null or produto.quantidadeEstoque == 0}">
-                                Sem estoque
-                            </span>
+                        <span class="adm-stock-status adm-stock-empty"
+                              th:if="${produto.quantidadeEstoque == null or produto.quantidadeEstoque == 0}">
+                            Sem estoque
+                        </span>
 
             <span class="adm-stock-status adm-stock-low"
                   th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque > 0 and produto.quantidadeEstoque <= 5}">
-                                Estoque baixo
-                            </span>
+                            Estoque baixo
+                        </span>
 
             <span class="adm-stock-status adm-stock-normal"
                   th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque > 5}">
-                                Disponível
-                            </span>
+                            Disponível
+                        </span>
 
           </td>
 
@@ -203,9 +211,7 @@
         </tr>
 
         <tr th:if="${#lists.isEmpty(produtos)}">
-          <td colspan="7">
-            Nenhum produto cadastrado.
-          </td>
+          <td colspan="7">Nenhum produto cadastrado.</td>
         </tr>
 
         </tbody>
@@ -244,23 +250,23 @@
         </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tabela-pedidos">
 
         <tr th:each="pedido : ${pedidosRecentes}">
 
           <td th:text="${pedido.id}">1</td>
 
           <td>
-                            <span th:if="${pedido.dataPedido != null}"
-                                  th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">
-                            </span>
+                        <span th:if="${pedido.dataPedido != null}"
+                              th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">
+                        </span>
             <span th:unless="${pedido.dataPedido != null}">-</span>
           </td>
 
           <td>
-                            <span th:if="${pedido.horaPedido != null}"
-                                  th:text="${#temporals.format(pedido.horaPedido, 'HH:mm')}">
-                            </span>
+                        <span th:if="${pedido.horaPedido != null}"
+                              th:text="${#temporals.format(pedido.horaPedido, 'HH:mm')}">
+                        </span>
             <span th:unless="${pedido.horaPedido != null}">-</span>
           </td>
 
@@ -271,15 +277,15 @@
           <td>
             R$
             <span th:text="${pedido.totalPago != null ? #numbers.formatDecimal(pedido.totalPago, 1, 2) : '0,00'}">
-                                0,00
-                            </span>
+                            0,00
+                        </span>
           </td>
 
           <td>
-                            <span class="adm-order-status"
-                                  th:text="${pedido.status != null ? pedido.status : 'Pendente'}">
-                                Pendente
-                            </span>
+                        <span class="adm-order-status"
+                              th:text="${pedido.status != null ? pedido.status : 'Pendente'}">
+                            Pendente
+                        </span>
           </td>
 
         </tr>
@@ -318,11 +324,129 @@
     <div class="adm-footer-links">
       <a th:href="@{/admin}">Painel</a>
       <a th:href="@{/termos}">Termos de uso</a>
-      <a th:href="@{/contato}">Contato</a>
     </div>
 
   </div>
 </footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const totalProdutos = document.getElementById("total-produtos");
+    const totalClientes = document.getElementById("total-clientes");
+    const totalPedidos = document.getElementById("total-pedidos");
+    const totalEstoqueBaixo = document.getElementById("total-estoque-baixo");
+
+    const alertaEstoque = document.getElementById("alerta-estoque-baixo");
+    const tabelaPedidos = document.getElementById("tabela-pedidos");
+
+    let atualizacaoEmAndamento = false;
+
+    function criarCelula(valor) {
+      const celula = document.createElement("td");
+      celula.textContent = valor ?? "-";
+      return celula;
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function atualizarTabela(pedidos) {
+
+      tabelaPedidos.replaceChildren();
+
+      if (!pedidos || pedidos.length === 0) {
+
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+
+        celula.colSpan = 6;
+        celula.textContent = "Nenhum pedido registrado até o momento.";
+
+        linha.appendChild(celula);
+        tabelaPedidos.appendChild(linha);
+
+        return;
+      }
+
+      pedidos.forEach(pedido => {
+
+        const linha = document.createElement("tr");
+
+        linha.appendChild(criarCelula(pedido.id));
+        linha.appendChild(criarCelula(pedido.data));
+        linha.appendChild(criarCelula(pedido.horario));
+        linha.appendChild(criarCelula(pedido.quantidade));
+        linha.appendChild(criarCelula(formatarMoeda(pedido.total)));
+
+        const celulaStatus = document.createElement("td");
+        const status = document.createElement("span");
+
+        status.className = "adm-order-status";
+        status.textContent = pedido.status || "Pendente";
+
+        celulaStatus.appendChild(status);
+        linha.appendChild(celulaStatus);
+
+        tabelaPedidos.appendChild(linha);
+      });
+    }
+
+    async function atualizarPainel() {
+
+      if (atualizacaoEmAndamento) {
+        return;
+      }
+
+      atualizacaoEmAndamento = true;
+
+      try {
+
+        const resposta = await fetch("/admin/dados", {
+          method: "GET",
+          headers: {
+            "Accept": "application/json"
+          },
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (!resposta.ok) {
+          throw new Error("Falha ao consultar os dados do painel.");
+        }
+
+        const dados = await resposta.json();
+
+        totalProdutos.textContent = dados.totalProdutos;
+        totalClientes.textContent = dados.totalClientes;
+        totalPedidos.textContent = dados.totalPedidos;
+        totalEstoqueBaixo.textContent = dados.totalEstoqueBaixo;
+
+        alertaEstoque.hidden =
+                Number(dados.totalEstoqueBaixo) === 0;
+
+        atualizarTabela(dados.pedidosRecentes);
+
+      } catch (erro) {
+
+        console.error("Erro ao atualizar painel Komorebi:", erro);
+
+      } finally {
+
+        atualizacaoEmAndamento = false;
+      }
+    }
+
+    atualizarPainel();
+
+    setInterval(atualizarPainel, 5000);
+
+  });
+</script>
 
 </body>
 </html>

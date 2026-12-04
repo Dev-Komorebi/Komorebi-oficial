@@ -1,6 +1,7 @@
 
 package br.com.komorebi.controler;
 
+import br.com.komorebi.model.Pedido;
 import br.com.komorebi.model.Produto;
 import br.com.komorebi.repository.ClienteRepository;
 import br.com.komorebi.repository.PedidoRepository;
@@ -12,7 +13,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.math.BigDecimal;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Controller
 public class PaginaController {
@@ -52,11 +58,7 @@ public class PaginaController {
         return "cardapio";
     }
 
-    @GetMapping("/delivery")
-    public String delivery(Model model) {
-        model.addAttribute("produtos", produtoRepository.findAll());
-        return "delivery";
-    }
+    // A rota /delivery fica exclusivamente no DeliveryController.
 
     @GetMapping("/contato")
     public String contato() {
@@ -98,6 +100,79 @@ public class PaginaController {
 
         return "adm";
     }
+
+    // CONSULTA AUTOMÁTICA DOS DADOS DO PAINEL
+    @GetMapping("/admin/dados")
+    @ResponseBody
+    public DadosAdmin dadosAdmin() {
+
+        var produtos = produtoRepository.findAll();
+
+        long totalEstoqueBaixo = produtos.stream()
+                .filter(produto ->
+                        produto.getQuantidadeEstoque() == null ||
+                                produto.getQuantidadeEstoque() <= 5)
+                .count();
+
+        List<PedidoResumo> pedidos = pedidoRepository
+                .findTop10ByOrderByDataPedidoDescHoraPedidoDesc()
+                .stream()
+                .map(this::converterPedidoResumo)
+                .toList();
+
+        return new DadosAdmin(
+                produtos.size(),
+                clienteRepository.count(),
+                pedidoRepository.count(),
+                totalEstoqueBaixo,
+                pedidos
+        );
+    }
+
+    private PedidoResumo converterPedidoResumo(Pedido pedido) {
+
+        String data = pedido.getDataPedido() == null
+                ? "-"
+                : pedido.getDataPedido().format(
+                DateTimeFormatter.ofPattern("dd/MM/yyyy")
+        );
+
+        String horario = pedido.getHoraPedido() == null
+                ? "-"
+                : pedido.getHoraPedido().format(
+                DateTimeFormatter.ofPattern("HH:mm")
+        );
+
+        BigDecimal total = pedido.getTotalPago() == null
+                ? BigDecimal.ZERO
+                : pedido.getTotalPago();
+
+        return new PedidoResumo(
+                pedido.getId(),
+                data,
+                horario,
+                pedido.getQuantidade() == null ? 0 : pedido.getQuantidade(),
+                total,
+                pedido.getStatus() == null ? "Pendente" : pedido.getStatus()
+        );
+    }
+
+    public record DadosAdmin(
+            long totalProdutos,
+            long totalClientes,
+            long totalPedidos,
+            long totalEstoqueBaixo,
+            List<PedidoResumo> pedidosRecentes
+    ) {}
+
+    public record PedidoResumo(
+            Long id,
+            String data,
+            String horario,
+            Integer quantidade,
+            BigDecimal total,
+            String status
+    ) {}
 
     // REPOSIÇÃO SIMULADA DE ESTOQUE
     @PostMapping("/admin/estoque/repor/{id}")

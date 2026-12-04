@@ -1,7 +1,8 @@
 
 /* =========================================================
    KOMOREBI - PAGAMENTO
-   Sistema de pagamento demonstrativo para projeto acadêmico
+   Sistema demonstrativo para projeto acadêmico
+   Integração com Spring Boot e MySQL
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -36,9 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cardInstallments = document.getElementById("card-installments");
 
-    const submitButton = paymentForm?.querySelector(
-        ".btn-payment"
-    );
+    const submitButton = paymentForm?.querySelector(".btn-payment");
 
     // =====================================================
     // FUNÇÕES AUXILIARES
@@ -52,7 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function showFeedback(message, type = "error") {
-        if (!paymentFeedback) return;
+        if (!paymentFeedback) {
+            alert(message);
+            return;
+        }
 
         paymentFeedback.textContent = message;
         paymentFeedback.hidden = false;
@@ -127,12 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     item.quantidade ??
                     1
                 )
-            })).filter(item =>
-                Number.isFinite(item.price) &&
-                item.price >= 0 &&
-                Number.isInteger(item.quantity) &&
-                item.quantity > 0
-            );
+            }));
 
         } catch (error) {
             console.error("Erro ao carregar carrinho:", error);
@@ -149,9 +146,15 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderSummary() {
         if (!paymentItems) return;
 
-        paymentItems.innerHTML = "";
+        paymentItems.replaceChildren();
 
         let subtotal = 0;
+
+        if (cart.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.textContent = "Seu carrinho está vazio.";
+            paymentItems.appendChild(emptyMessage);
+        }
 
         cart.forEach(item => {
             const itemTotal = item.price * item.quantity;
@@ -161,8 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             row.className = "payment-item";
 
             const name = document.createElement("span");
-            name.textContent =
-                `${item.quantity}x ${item.name}`;
+            name.textContent = `${item.quantity}x ${item.name}`;
 
             const price = document.createElement("span");
             price.textContent = formatCurrency(itemTotal);
@@ -173,21 +175,19 @@ document.addEventListener("DOMContentLoaded", () => {
             paymentItems.appendChild(row);
         });
 
-        const total = subtotal + DELIVERY_FEE;
+        const delivery = cart.length > 0 ? DELIVERY_FEE : 0;
+        const total = subtotal + delivery;
 
         if (paymentSubtotal) {
-            paymentSubtotal.textContent =
-                formatCurrency(subtotal);
+            paymentSubtotal.textContent = formatCurrency(subtotal);
         }
 
         if (paymentDelivery) {
-            paymentDelivery.textContent =
-                formatCurrency(DELIVERY_FEE);
+            paymentDelivery.textContent = formatCurrency(delivery);
         }
 
         if (paymentTotal) {
-            paymentTotal.textContent =
-                formatCurrency(total);
+            paymentTotal.textContent = formatCurrency(total);
         }
     }
 
@@ -228,8 +228,8 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (existingScript) {
-                existingScript.addEventListener("load", resolve);
-                existingScript.addEventListener("error", reject);
+                existingScript.addEventListener("load", resolve, { once: true });
+                existingScript.addEventListener("error", reject, { once: true });
                 return;
             }
 
@@ -255,9 +255,10 @@ document.addEventListener("DOMContentLoaded", () => {
     async function generatePixQrCode() {
         if (!pixQrContainer) return;
 
-        pixQrContainer.innerHTML = "";
+        pixQrContainer.replaceChildren();
 
         const message = document.createElement("p");
+
         message.textContent =
             "QR Code demonstrativo. Não representa uma cobrança Pix real.";
 
@@ -271,11 +272,11 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             await loadQrLibrary();
 
-            new QRCode(qrElement, {
+            new window.QRCode(qrElement, {
                 text: "KOMOREBI-DEMONSTRACAO-PIX-NAO-PAGAVEL",
                 width: 180,
                 height: 180,
-                correctLevel: QRCode.CorrectLevel.M
+                correctLevel: window.QRCode.CorrectLevel.M
             });
 
         } catch (error) {
@@ -296,11 +297,8 @@ document.addEventListener("DOMContentLoaded", () => {
         hideFeedback();
 
         const isPix = method === "PIX";
-
         const isCredit = method === "CARTAO_CREDITO";
-
         const isDebit = method === "CARTAO_DEBITO";
-
         const isCard = isCredit || isDebit;
 
         setVisible(pixDetails, isPix);
@@ -313,16 +311,12 @@ document.addEventListener("DOMContentLoaded", () => {
             cardInstallments.disabled = !isCredit;
             cardInstallments.required = isCredit;
 
-            if (isDebit || isPix) {
+            if (!isCredit) {
                 cardInstallments.value = "1";
             }
         }
 
-        if (isPix) {
-            generatePixQrCode();
-        }
-
-        const cardTitle = cardDetails?.querySelector("h2, h3");
+        const cardTitle = document.getElementById("card-details-title");
 
         if (cardTitle && isCredit) {
             cardTitle.textContent = "Dados do cartão de crédito";
@@ -330,6 +324,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (cardTitle && isDebit) {
             cardTitle.textContent = "Dados do cartão de débito";
+        }
+
+        if (isPix) {
+            generatePixQrCode();
         }
     }
 
@@ -341,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cardNumber.addEventListener("input", () => {
             let value = cardNumber.value.replace(/\D/g, "");
 
-            value = value.substring(0, 19);
+            value = value.substring(0, 16);
 
             cardNumber.value = value.replace(
                 /(\d{4})(?=\d)/g,
@@ -376,27 +374,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================================
-    // VALIDAÇÃO DO CARTÃO
+    // VALIDAÇÃO DOS CAMPOS DO CARTÃO
     // =====================================================
 
     function validateCard(method) {
         if (!cardHolder || !cardNumber || !cardExpiry || !cardCvv) {
-            showFeedback(
-                "Os campos do cartão não foram encontrados."
-            );
+            showFeedback("Os campos do cartão não foram encontrados.");
             return false;
         }
 
         if (!cardHolder.value.trim()) {
-            showFeedback("Informe o nome do titular do cartão.");
+            showFeedback("Informe o nome fictício do titular.");
             cardHolder.focus();
             return false;
         }
 
         const number = cardNumber.value.replace(/\D/g, "");
 
-        if (number.length < 13 || number.length > 19) {
-            showFeedback("Informe um número de cartão válido para a simulação.");
+        if (number.length < 13 || number.length > 16) {
+            showFeedback("Informe um número fictício de cartão válido.");
             cardNumber.focus();
             return false;
         }
@@ -412,7 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cvv = cardCvv.value.trim();
 
         if (!/^\d{3,4}$/.test(cvv)) {
-            showFeedback("Informe um código de segurança válido.");
+            showFeedback("Informe um código de segurança fictício válido.");
             cardCvv.focus();
             return false;
         }
@@ -432,64 +428,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         return true;
-    }
-
-    // =====================================================
-    // ENVIO DO PEDIDO
-    // =====================================================
-
-    async function saveOrder(method) {
-
-        const invalidItem = cart.find(item =>
-            !Number.isInteger(item.id) || item.id <= 0
-        );
-
-        if (invalidItem) {
-            throw new Error(
-                "Um ou mais produtos não possuem um ID válido no banco de dados."
-            );
-        }
-
-        const payload = {
-            itens: cart.map(item => ({
-                produtoId: item.id,
-                quantidade: item.quantity
-            })),
-
-            formaPagamento: method
-        };
-
-        const response = await fetch("/pedidos", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            credentials: "same-origin",
-
-            body: JSON.stringify(payload)
-        });
-
-        const responseText = await response.text();
-
-        let data = {};
-
-        try {
-            data = responseText ? JSON.parse(responseText) : {};
-        } catch {
-            data = {};
-        }
-
-        if (!response.ok) {
-            throw new Error(
-                data.message ||
-                data.mensagem ||
-                `Não foi possível registrar o pedido. Erro ${response.status}.`
-            );
-        }
-
-        return data;
     }
 
     // =====================================================
@@ -513,7 +451,9 @@ document.addEventListener("DOMContentLoaded", () => {
             submitButton.disabled = true;
         }
 
-        paymentForm?.querySelectorAll("input, select").forEach(field => {
+        paymentForm?.querySelectorAll(
+            'input:not([type="hidden"]), select'
+        ).forEach(field => {
             field.disabled = true;
         });
 
@@ -525,12 +465,13 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePaymentMethod();
 
     // =====================================================
-    // FINALIZAÇÃO DO PAGAMENTO SIMULADO
+    // ENVIO DO PEDIDO AO SPRING BOOT
     // =====================================================
 
     paymentForm?.addEventListener("submit", async event => {
 
         event.preventDefault();
+        event.stopPropagation();
 
         hideFeedback();
 
@@ -541,12 +482,33 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (
-            method !== "PIX" &&
-            method !== "CARTAO_CREDITO" &&
-            method !== "CARTAO_DEBITO"
-        ) {
+        if (!["PIX", "CARTAO_CREDITO", "CARTAO_DEBITO"].includes(method)) {
             showFeedback("Forma de pagamento inválida.");
+            return;
+        }
+
+        if (cart.length === 0) {
+            showFeedback("Seu carrinho está vazio.");
+            return;
+        }
+
+        // Valida os IDs, preços e quantidades do carrinho.
+        const cartValid = cart.every(item =>
+            Number.isInteger(item.id) &&
+            item.id > 0 &&
+            Number.isFinite(item.price) &&
+            item.price >= 0 &&
+            Number.isInteger(item.quantity) &&
+            item.quantity > 0
+        );
+
+        if (!cartValid) {
+            console.error("Carrinho inválido:", cart);
+
+            showFeedback(
+                "Há produtos com ID, preço ou quantidade inválidos. Volte ao cardápio e adicione os produtos novamente."
+            );
+
             return;
         }
 
@@ -559,57 +521,119 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const originalButtonText = submitButton?.textContent;
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Registrando pedido...";
+        }
 
         try {
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.textContent = "Processando pedido...";
-            }
+            // TOKEN CSRF DO SPRING SECURITY
+            const csrfToken = document.querySelector(
+                'meta[name="_csrf"]'
+            )?.content;
 
-            const order = await saveOrder(method);
+            const csrfHeader = document.querySelector(
+                'meta[name="_csrf_header"]'
+            )?.content;
 
-            const finalOrder = {
-                pedido: order,
-                itens: cart,
-                formaPagamento: method,
-                data: new Date().toISOString(),
-                total: cart.reduce(
-                    (total, item) =>
-                        total + item.price * item.quantity,
-                    DELIVERY_FEE
-                ),
-                status: "SIMULADO"
+            const headers = {
+                "Content-Type": "application/json"
             };
 
-            localStorage.setItem(
-                FINAL_ORDER_KEY,
-                JSON.stringify(finalOrder)
-            );
+            if (csrfToken && csrfHeader) {
+                headers[csrfHeader] = csrfToken;
+            }
 
-            localStorage.setItem(
-                PAYMENT_KEY,
-                JSON.stringify({
-                    formaPagamento: method,
-                    status: "SIMULADO"
-                })
-            );
+            // Dados enviados ao Java.
+            // Os preços e o total são calculados no servidor.
+            const pedidoRequest = {
+                itens: cart.map(item => ({
+                    produtoId: item.id,
+                    quantidade: item.quantity
+                })),
 
-            localStorage.removeItem(CART_KEY);
+                formaPagamento: method
+            };
+
+            console.log("Enviando pedido:", pedidoRequest);
+
+            const response = await fetch("/pedidos", {
+                method: "POST",
+                headers: headers,
+                credentials: "same-origin",
+                body: JSON.stringify(pedidoRequest)
+            });
+
+            const responseText = await response.text();
+
+            let dados;
+
+            try {
+                dados = JSON.parse(responseText);
+            } catch {
+                throw new Error(
+                    "O servidor não retornou JSON. Verifique sua sessão de login e o terminal do IntelliJ."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    dados.erro ||
+                    dados.message ||
+                    `Erro ao registrar pedido. Código HTTP: ${response.status}`
+                );
+            }
+
+            if (!dados.pedidoId) {
+                throw new Error(
+                    "O servidor não retornou o número do pedido."
+                );
+            }
+
+            // CONFIRMAÇÃO RETORNADA PELO BANCO
+            const dataConclusao = new Date().toISOString();
+
+            const finalOrder = {
+                pedidoId: dados.pedidoId,
+                formaPagamento: method,
+                status: dados.status,
+                total: Number(dados.total),
+                data: dataConclusao
+            };
+
+            // Salva somente informações da confirmação.
+            // Nenhum dado de cartão é armazenado.
+            try {
+                localStorage.setItem(
+                    FINAL_ORDER_KEY,
+                    JSON.stringify(finalOrder)
+                );
+
+                localStorage.setItem(
+                    PAYMENT_KEY,
+                    JSON.stringify({
+                        pedidoId: dados.pedidoId,
+                        formaPagamento: method,
+                        status: dados.status,
+                        data: dataConclusao
+                    })
+                );
+
+                localStorage.removeItem(CART_KEY);
+
+            } catch (storageError) {
+                console.error(
+                    "Erro ao atualizar o armazenamento local:",
+                    storageError
+                );
+            }
 
             cart = [];
 
             renderSummary();
 
-            showFeedback(
-                "Pedido registrado com sucesso! Pagamento realizado apenas em modo de demonstração.",
-                "success"
-            );
-
             paymentForm.reset();
-
             updatePaymentMethod();
-
             updateCardFields(false);
 
             if (submitButton) {
@@ -617,18 +641,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 submitButton.textContent = "Pedido registrado!";
             }
 
+            showFeedback(
+                `Pedido #${dados.pedidoId} registrado! Total: ${formatCurrency(dados.total)}. Status: ${dados.status}.`,
+                "success"
+            );
+
+            console.log("Pedido registrado no banco:", dados);
+
         } catch (error) {
-            console.error("Erro ao finalizar pedido:", error);
+            console.error("Erro ao registrar pedido:", error);
 
             showFeedback(
                 error.message ||
-                "Ocorreu um erro ao registrar seu pedido."
+                "Não foi possível registrar o pedido. Tente novamente."
             );
 
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.textContent =
-                    originalButtonText || "Finalizar pedido";
+                submitButton.textContent = "Confirmar forma de pagamento";
             }
         }
     });

@@ -34,13 +34,20 @@ public class PedidoController {
         try {
             if (authentication == null ||
                     !authentication.isAuthenticated()) {
+
                 return ResponseEntity.status(401)
-                        .body(Map.of("erro", "Cliente não autenticado."));
+                        .body(Map.of(
+                                "erro",
+                                "Cliente não autenticado."
+                        ));
             }
 
             if (request == null) {
                 return ResponseEntity.badRequest()
-                        .body(Map.of("erro", "Dados do pedido não enviados."));
+                        .body(Map.of(
+                                "erro",
+                                "Dados do pedido não enviados."
+                        ));
             }
 
             Pedido pedido = pedidoService.cadastrarPedido(
@@ -57,6 +64,7 @@ public class PedidoController {
             ));
 
         } catch (IllegalArgumentException e) {
+
             return ResponseEntity.badRequest()
                     .body(Map.of("erro", e.getMessage()));
         }

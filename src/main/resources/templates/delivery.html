@@ -23,1030 +23,632 @@
 
 <body>
 
-<!-- =====================================================
-     NAVBAR
-     ===================================================== -->
-
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
     <div class="container-fluid">
 
       <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
         <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
-
         <span class="ms-3">
-                    <span class="brand-title d-block">Komorebi</span>
-                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
-                </span>
+          <span class="brand-title d-block">Komorebi</span>
+          <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+        </span>
       </a>
 
-      <button class="navbar-toggler" type="button"
+      <button class="navbar-toggler"
+              type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarNav"
               aria-controls="navbarNav"
               aria-expanded="false"
               aria-label="Abrir menu">
-
         <span class="navbar-toggler-icon"></span>
-
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-
         <ul class="navbar-nav ms-auto">
-
           <li class="nav-item">
             <a class="nav-link" th:href="@{/}">Home</a>
           </li>
-
           <li class="nav-item">
             <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
           </li>
-
           <li class="nav-item">
             <a class="nav-link" th:href="@{/contato}">Contato</a>
           </li>
-
           <li class="nav-item">
             <a class="nav-link nav-order active"
                th:href="@{/delivery}"
-               aria-current="page">
-              Pedir agora
-            </a>
+               aria-current="page">Pedir agora</a>
           </li>
-
         </ul>
-
       </div>
 
     </div>
   </nav>
 </header>
 
-
-<!-- =====================================================
-     CONTEÚDO PRINCIPAL
-     ===================================================== -->
-
 <main class="container-narrow">
-
-  <!-- APRESENTAÇÃO DO DELIVERY -->
 
   <section class="delivery-top">
 
     <div class="restaurant-bar">
-
       <div>
         <span class="open-badge">Aberto agora</span>
-
         <h1>Delivery Komorebi</h1>
-
         <p>Av. Exemplo de Rua, 123 • Pedidos das 11h às 23h</p>
       </div>
-
     </div>
-
-
-    <!-- INFORMAÇÕES DE SERVIÇO -->
 
     <div class="service-grid">
 
       <div class="service-card">
-
         <span class="service-icon" aria-hidden="true">⌁</span>
-
         <div>
           <strong>Entrega</strong>
           <span>30–45 min • a partir de R$ 6,00</span>
         </div>
-
       </div>
 
       <div class="service-card">
-
         <span class="service-icon" aria-hidden="true">◷</span>
-
         <div>
           <strong>Retirada</strong>
           <span>Pronto em aproximadamente 25 min</span>
         </div>
-
       </div>
 
     </div>
 
-
-    <!-- BUSCA -->
-
     <div class="search-box">
-
       <input class="form-control"
              id="product-search"
              type="search"
              placeholder="Buscar prato ou sobremesa..."
              aria-label="Buscar produtos">
-
     </div>
 
-
-    <!-- CATEGORIAS -->
-
     <nav class="category-tabs" aria-label="Categorias">
-
       <a class="active" href="#destaques">Destaques</a>
-
       <a href="#quentes">Pratos quentes</a>
-
       <a href="#frios">Sushi e sashimi</a>
-
       <a href="#sobremesas">Sobremesas</a>
-
     </nav>
 
   </section>
 
-
-  <!-- =====================================================
-       PRODUTOS E CARRINHO
-       ===================================================== -->
-
   <div class="delivery-content">
-
-    <!-- ÁREA DOS PRODUTOS -->
 
     <div id="product-area">
 
-
-      <!-- =================================================
-           DESTAQUES
-           ================================================= -->
+      <!-- DESTAQUES -->
 
       <section class="product-section" id="destaques">
-
         <h2>Destaques da casa</h2>
 
         <div class="product-list">
 
-
           <article class="product-item"
                    data-product="Combinado Tradicional"
-                   data-price="68">
+                   data-price="68"
+                   th:data-id="${produtoIds['Combinado Tradicional']}">
 
             <img th:src="@{/img/CARDAPIO3.png}"
                  alt="Combinado Tradicional"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Combinado Tradicional</h3>
-
-              <p>
-                12 peças variadas com salmão, atum,
-                camarão e hossomakis.
-              </p>
-
+              <p>12 peças variadas com salmão, atum, camarão e hossomakis.</p>
               <span class="product-price">R$ 68,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Combinado Tradicional">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Combinado Tradicional">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Experiência Kaiseki"
-                   data-price="210">
+                   data-price="210"
+                   th:data-id="${produtoIds['Experiência Kaiseki']}">
 
             <img th:src="@{/img/CARDAPIO4.png}"
                  alt="Experiência Kaiseki"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Experiência Kaiseki</h3>
-
-              <p>
-                Degustação especial de cozidos,
-                grelhados, tempurá e sashimi.
-              </p>
-
+              <p>Degustação especial de cozidos, grelhados, tempurá e sashimi.</p>
               <span class="product-price">R$ 210,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Experiência Kaiseki">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Experiência Kaiseki">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Poke de Salmão"
-                   data-price="44">
+                   data-price="44"
+                   th:data-id="${produtoIds['Poke de Salmão']}">
 
             <img th:src="@{/img/pratos/poke-salmao.jpg}"
                  alt="Poke de Salmão"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Poke de Salmão</h3>
-
-              <p>
-                Arroz, salmão, sunomono, manga,
-                edamame e molho tarê.
-              </p>
-
+              <p>Arroz, salmão, sunomono, manga, edamame e molho tarê.</p>
               <span class="product-price">R$ 44,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Poke de Salmão">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Poke de Salmão">+</button>
             </div>
-
           </article>
 
         </div>
-
       </section>
 
-
-      <!-- =================================================
-           PRATOS QUENTES
-           ================================================= -->
+      <!-- PRATOS QUENTES -->
 
       <section class="product-section" id="quentes">
-
         <h2>Pratos quentes</h2>
 
         <div class="product-list">
 
-
           <article class="product-item"
                    data-product="Ramen da Casa"
-                   data-price="37">
+                   data-price="37"
+                   th:data-id="${produtoIds['Ramen da Casa']}">
 
             <img th:src="@{/img/CARDAPIO9.png}"
                  alt="Ramen da Casa"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Ramen da Casa</h3>
-
-              <p>
-                Caldo encorpado, massa artesanal,
-                ovo marinado e vegetais.
-              </p>
-
+              <p>Caldo encorpado, massa artesanal, ovo marinado e vegetais.</p>
               <span class="product-price">R$ 37,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Ramen da Casa">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Ramen da Casa">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Tonkatsu Teishoku"
-                   data-price="35.99">
+                   data-price="35.99"
+                   th:data-id="${produtoIds['Tonkatsu Teishoku']}">
 
             <img th:src="@{/img/CARDAPIO10.png}"
                  alt="Tonkatsu Teishoku"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Tonkatsu Teishoku</h3>
-
-              <p>
-                Lombo empanado em panko, arroz,
-                missoshiru e repolho.
-              </p>
-
+              <p>Lombo empanado em panko, arroz, missoshiru e repolho.</p>
               <span class="product-price">R$ 35,99</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Tonkatsu Teishoku">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Tonkatsu Teishoku">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Yakisoba Tradicional"
-                   data-price="39.90">
+                   data-price="39.90"
+                   th:data-id="${produtoIds['Yakisoba Tradicional']}">
 
             <img th:src="@{/img/pratos/yakisoba.jpg}"
                  alt="Yakisoba Tradicional"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Yakisoba Tradicional</h3>
-
-              <p>
-                Macarrão, legumes, carne e frango
-                ao molho oriental.
-              </p>
-
+              <p>Macarrão, legumes, carne e frango ao molho oriental.</p>
               <span class="product-price">R$ 39,90</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Yakisoba Tradicional">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Yakisoba Tradicional">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Gyoza Suíno"
-                   data-price="26">
+                   data-price="26"
+                   th:data-id="${produtoIds['Gyoza Suíno']}">
 
             <img th:src="@{/img/pratos/gyoza.jpg}"
                  alt="Gyoza Suíno"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Gyoza Suíno</h3>
-
-              <p>
-                6 pasteizinhos japoneses grelhados
-                e recheados com carne suína.
-              </p>
-
+              <p>6 pasteizinhos japoneses grelhados e recheados com carne suína.</p>
               <span class="product-price">R$ 26,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Gyoza Suíno">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Gyoza Suíno">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Shimeji na Manteiga"
-                   data-price="29">
+                   data-price="29"
+                   th:data-id="${produtoIds['Shimeji na Manteiga']}">
 
             <img th:src="@{/img/pratos/shimeji.jpg}"
                  alt="Shimeji na Manteiga"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Shimeji na Manteiga</h3>
-
-              <p>
-                Cogumelos salteados com manteiga,
-                shoyu e cebolinha.
-              </p>
-
+              <p>Cogumelos salteados com manteiga, shoyu e cebolinha.</p>
               <span class="product-price">R$ 29,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Shimeji na Manteiga">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Shimeji na Manteiga">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Teppanyaki de Salmão"
-                   data-price="62">
+                   data-price="62"
+                   th:data-id="${produtoIds['Teppanyaki de Salmão']}">
 
             <img th:src="@{/img/pratos/teppanyaki-salmao.jpg}"
                  alt="Teppanyaki de Salmão"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Teppanyaki de Salmão</h3>
-
-              <p>
-                Salmão grelhado na chapa com
-                legumes e arroz japonês.
-              </p>
-
+              <p>Salmão grelhado na chapa com legumes e arroz japonês.</p>
               <span class="product-price">R$ 62,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Teppanyaki de Salmão">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Teppanyaki de Salmão">+</button>
             </div>
-
           </article>
 
         </div>
-
       </section>
 
-
-      <!-- =================================================
-           SUSHI E SASHIMI
-           ================================================= -->
+      <!-- SUSHI E SASHIMI -->
 
       <section class="product-section" id="frios">
-
         <h2>Sushi e sashimi</h2>
 
         <div class="product-list">
 
-
           <article class="product-item"
                    data-product="Unagi Nigiri"
-                   data-price="36">
+                   data-price="36"
+                   th:data-id="${produtoIds['Unagi Nigiri']}">
 
             <img th:src="@{/img/CARDAPIO1.png}"
                  alt="Unagi Nigiri"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Unagi Nigiri</h3>
-
-              <p>
-                10 unidades de enguia grelhada
-                com teriyaki e gergelim.
-              </p>
-
+              <p>10 unidades de enguia grelhada com teriyaki e gergelim.</p>
               <span class="product-price">R$ 36,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Unagi Nigiri">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Unagi Nigiri">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Ikura Gunkan"
-                   data-price="42">
+                   data-price="42"
+                   th:data-id="${produtoIds['Ikura Gunkan']}">
 
             <img th:src="@{/img/CARDAPIO2.png}"
                  alt="Ikura Gunkan"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Ikura Gunkan</h3>
-
-              <p>
-                10 unidades com alga nori, arroz,
-                ovas de salmão e pepino.
-              </p>
-
+              <p>10 unidades com alga nori, arroz, ovas de salmão e pepino.</p>
               <span class="product-price">R$ 42,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Ikura Gunkan">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Ikura Gunkan">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Sashimi de Salmão"
-                   data-price="38">
+                   data-price="38"
+                   th:data-id="${produtoIds['Sashimi de Salmão']}">
 
             <img th:src="@{/img/CARDAPIO5.png}"
                  alt="Sashimi de Salmão"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Sashimi de Salmão</h3>
-
-              <p>
-                5 fatias frescas acompanhadas
-                de gengibre e wasabi.
-              </p>
-
+              <p>5 fatias frescas acompanhadas de gengibre e wasabi.</p>
               <span class="product-price">R$ 38,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Sashimi de Salmão">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Sashimi de Salmão">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Tako Sashimi"
-                   data-price="52">
+                   data-price="52"
+                   th:data-id="${produtoIds['Tako Sashimi']}">
 
             <img th:src="@{/img/CARDAPIO6.png}"
                  alt="Tako Sashimi"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Tako Sashimi</h3>
-
-              <p>
-                Fatias de polvo macio, levemente
-                cozido, com pepino.
-              </p>
-
+              <p>Fatias de polvo macio, levemente cozido, com pepino.</p>
               <span class="product-price">R$ 52,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Tako Sashimi">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Tako Sashimi">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Temaki de Salmão"
-                   data-price="28">
+                   data-price="28"
+                   th:data-id="${produtoIds['Temaki de Salmão']}">
 
             <img th:src="@{/img/pratos/temaki-salmao.jpg}"
                  alt="Temaki de Salmão"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Temaki de Salmão</h3>
-
-              <p>
-                Alga, arroz, salmão fresco,
-                cebolinha e cream cheese.
-              </p>
-
+              <p>Alga, arroz, salmão fresco, cebolinha e cream cheese.</p>
               <span class="product-price">R$ 28,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Temaki de Salmão">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Temaki de Salmão">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Hot Roll Especial"
-                   data-price="32">
+                   data-price="32"
+                   th:data-id="${produtoIds['Hot Roll Especial']}">
 
             <img th:src="@{/img/pratos/hot-roll.jpg}"
                  alt="Hot Roll Especial"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Hot Roll Especial</h3>
-
-              <p>
-                10 unidades crocantes com salmão,
-                cream cheese e tarê.
-              </p>
-
+              <p>10 unidades crocantes com salmão, cream cheese e tarê.</p>
               <span class="product-price">R$ 32,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Hot Roll Especial">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Hot Roll Especial">+</button>
             </div>
-
           </article>
 
         </div>
-
       </section>
 
-
-      <!-- =================================================
-           SOBREMESAS
-           ================================================= -->
+      <!-- SOBREMESAS -->
 
       <section class="product-section" id="sobremesas">
-
         <h2>Sobremesas</h2>
 
         <div class="product-list">
 
-
           <article class="product-item"
                    data-product="Sorvete de Matcha"
-                   data-price="22">
+                   data-price="22"
+                   th:data-id="${produtoIds['Sorvete de Matcha']}">
 
             <img th:src="@{/img/CARDAPIO7.png}"
                  alt="Sorvete de Matcha"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Sorvete de Matcha</h3>
-
-              <p>
-                Duas bolas de sorvete artesanal
-                de chá verde.
-              </p>
-
+              <p>Duas bolas de sorvete artesanal de chá verde.</p>
               <span class="product-price">R$ 22,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Sorvete de Matcha">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Sorvete de Matcha">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Kakigori de Morango"
-                   data-price="18">
+                   data-price="18"
+                   th:data-id="${produtoIds['Kakigori de Morango']}">
 
             <img th:src="@{/img/CARDAPIO8.png}"
                  alt="Kakigori de Morango"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Kakigori de Morango</h3>
-
-              <p>
-                Gelo raspado com calda artesanal
-                e leite condensado.
-              </p>
-
+              <p>Gelo raspado com calda artesanal e leite condensado.</p>
               <span class="product-price">R$ 18,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Kakigori de Morango">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Kakigori de Morango">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Mochi Trio"
-                   data-price="24">
+                   data-price="24"
+                   th:data-id="${produtoIds['Mochi Trio']}">
 
             <img th:src="@{/img/pratos/mochi-trio.jpg}"
                  alt="Mochi Trio"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Mochi Trio</h3>
-
-              <p>
-                Três mochis de matcha,
-                morango e chocolate.
-              </p>
-
+              <p>Três mochis de matcha, morango e chocolate.</p>
               <span class="product-price">R$ 24,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Mochi Trio">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Mochi Trio">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Dorayaki"
-                   data-price="16">
+                   data-price="16"
+                   th:data-id="${produtoIds['Dorayaki']}">
 
             <img th:src="@{/img/pratos/dorayaki.jpg}"
                  alt="Dorayaki"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Dorayaki</h3>
-
-              <p>
-                Panquecas japonesas recheadas
-                com doce de feijão azuki.
-              </p>
-
+              <p>Panquecas japonesas recheadas com doce de feijão azuki.</p>
               <span class="product-price">R$ 16,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Dorayaki">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Dorayaki">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Tempurá de Sorvete"
-                   data-price="27">
+                   data-price="27"
+                   th:data-id="${produtoIds['Tempurá de Sorvete']}">
 
             <img th:src="@{/img/pratos/tempura-sorvete.jpg}"
                  alt="Tempurá de Sorvete"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Tempurá de Sorvete</h3>
-
-              <p>
-                Sorvete de creme empanado
-                com calda de chocolate.
-              </p>
-
+              <p>Sorvete de creme empanado com calda de chocolate.</p>
               <span class="product-price">R$ 27,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Tempurá de Sorvete">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Tempurá de Sorvete">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Cheesecake de Yuzu"
-                   data-price="25">
+                   data-price="25"
+                   th:data-id="${produtoIds['Cheesecake de Yuzu']}">
 
             <img th:src="@{/img/pratos/cheesecake-yuzu.jpg}"
                  alt="Cheesecake de Yuzu"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Cheesecake de Yuzu</h3>
-
-              <p>
-                Cheesecake leve com o aroma
-                cítrico do yuzu.
-              </p>
-
+              <p>Cheesecake leve com o aroma cítrico do yuzu.</p>
               <span class="product-price">R$ 25,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Cheesecake de Yuzu">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Cheesecake de Yuzu">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Purin Japonês"
-                   data-price="17">
+                   data-price="17"
+                   th:data-id="${produtoIds['Purin Japonês']}">
 
             <img th:src="@{/img/pratos/purin.jpg}"
                  alt="Purin Japonês"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Purin Japonês</h3>
-
-              <p>
-                Pudim japonês cremoso
-                com caramelo delicado.
-              </p>
-
+              <p>Pudim japonês cremoso com caramelo delicado.</p>
               <span class="product-price">R$ 17,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Purin Japonês">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Purin Japonês">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Taiyaki"
-                   data-price="19">
+                   data-price="19"
+                   th:data-id="${produtoIds['Taiyaki']}">
 
             <img th:src="@{/img/pratos/taiyaki.jpg}"
                  alt="Taiyaki"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Taiyaki</h3>
-
-              <p>
-                Massa em formato de peixe com
-                recheio de creme ou azuki.
-              </p>
-
+              <p>Massa em formato de peixe com recheio de creme ou azuki.</p>
               <span class="product-price">R$ 19,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Taiyaki">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Taiyaki">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Dango Mitarashi"
-                   data-price="15">
+                   data-price="15"
+                   th:data-id="${produtoIds['Dango Mitarashi']}">
 
             <img th:src="@{/img/pratos/dango-mitarashi.jpg}"
                  alt="Dango Mitarashi"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Dango Mitarashi</h3>
-
-              <p>
-                Bolinhos de arroz no espeto
-                com calda agridoce.
-              </p>
-
+              <p>Bolinhos de arroz no espeto com calda agridoce.</p>
               <span class="product-price">R$ 15,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Dango Mitarashi">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Dango Mitarashi">+</button>
             </div>
-
           </article>
-
 
           <article class="product-item"
                    data-product="Parfait de Matcha"
-                   data-price="29">
+                   data-price="29"
+                   th:data-id="${produtoIds['Parfait de Matcha']}">
 
             <img th:src="@{/img/pratos/parfait-matcha.jpg}"
                  alt="Parfait de Matcha"
                  loading="lazy">
 
             <div class="product-copy">
-
               <h3>Parfait de Matcha</h3>
-
-              <p>
-                Creme, matcha, frutas,
-                azuki e flocos crocantes.
-              </p>
-
+              <p>Creme, matcha, frutas, azuki e flocos crocantes.</p>
               <span class="product-price">R$ 29,00</span>
-
-              <button class="add-item"
-                      type="button"
-                      aria-label="Adicionar Parfait de Matcha">
-                +
-              </button>
-
+              <button class="add-item" type="button"
+                      aria-label="Adicionar Parfait de Matcha">+</button>
             </div>
-
           </article>
 
         </div>
-
       </section>
 
     </div>
 
-
-    <!-- =================================================
-         CARRINHO DO CLIENTE
-         ================================================= -->
+    <!-- CARRINHO -->
 
     <aside class="order-summary" id="order-summary">
 
       <div class="cart-heading">
-
         <div>
           <span class="eyebrow">SEU PEDIDO</span>
           <h2>Meu carrinho</h2>
         </div>
 
         <span class="cart-pill">
-                    <span id="cart-count">0</span> itens
-                </span>
-
+          <span id="cart-count">0</span> itens
+        </span>
       </div>
 
       <div class="summary-divider"></div>
 
-
-      <!-- PRODUTOS ADICIONADOS -->
-
       <div id="order-items">
-
         <p class="cart-empty">
           Seu carrinho está vazio.
           Escolha seus pratos favoritos!
         </p>
-
       </div>
-
 
       <div class="summary-divider"></div>
 
-
-      <!-- SUBTOTAL -->
-
       <div class="cart-total">
-
         <span>Subtotal</span>
-
         <strong id="cart-total">R$ 0,00</strong>
-
       </div>
-
-
-      <!-- FINALIZAR PEDIDO -->
 
       <a th:href="@{/pagamento}"
          class="btn-checkout"
          id="checkout-button">
-
         Finalizar pedido
-
       </a>
-
 
       <p class="cart-note">
         Confira seus produtos antes de continuar.
@@ -1058,52 +660,32 @@
 
 </main>
 
-
-<!-- =====================================================
-     FOOTER
-     ===================================================== -->
-
 <footer class="site-footer mt-5">
 
   <div class="footer-inner">
 
     <div class="footer-brand">
-
       <strong>Komorebi</strong>
-
       <span>
-                © <span data-current-year></span>
-                — Culinária japonesa com tradição.
-            </span>
-
+        © <span data-current-year></span>
+        — Culinária japonesa com tradição.
+      </span>
     </div>
 
-
     <nav class="footer-links" aria-label="Links do rodapé">
-
-      <a th:href="@{/}">Home</a>
-
       <a th:href="@{/cardapio}">Cardápio</a>
-
+      <a th:href="@{/delivery}">Delivery</a>
       <a th:href="@{/contato}">Contato</a>
-
       <a th:href="@{/termos}">Termos</a>
-
     </nav>
 
   </div>
 
 </footer>
 
-
-<!-- =====================================================
-     SCRIPTS
-     ===================================================== -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 <script th:src="@{/js/site.js}"></script>
-
 <script th:src="@{/js/delivery.js}"></script>
 
 </body>

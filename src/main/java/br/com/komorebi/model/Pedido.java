@@ -2,6 +2,7 @@
 package br.com.komorebi.model;
 
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -20,16 +21,18 @@ public class Pedido {
     @JoinColumn(name = "id_cliente", nullable = false)
     private Cliente cliente;
 
-    @OneToMany(mappedBy = "pedido",
+    @OneToMany(
+            mappedBy = "pedido",
             cascade = CascadeType.ALL,
-            orphanRemoval = true)
+            orphanRemoval = true
+    )
     private List<ItemPedido> itens = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "id_pagamento", unique = true)
     private Pagamento pagamento;
 
-    @Column(nullable = false)
+    @Column(name = "quantidade")
     private Integer quantidade;
 
     @Column(name = "total_pago", precision = 10, scale = 2)
@@ -41,14 +44,13 @@ public class Pedido {
     @Column(name = "hora_pedido")
     private LocalTime horaPedido;
 
-    @Column(name = "forma_pagamento", length = 50)
+    @Column(name = "forma_pagamento")
     private String formaPagamento;
 
-    @Column(length = 30)
+    @Column(name = "status")
     private String status;
 
-    public Pedido() {
-    }
+    // GETTERS E SETTERS
 
     public Long getId() {
         return id;
