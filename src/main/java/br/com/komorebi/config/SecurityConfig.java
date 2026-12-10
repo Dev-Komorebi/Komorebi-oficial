@@ -126,6 +126,7 @@ public class SecurityConfig {
                                 "/error",
                                 "/cadastro",
                                 "/contato",
+                                "/contato/enviar",
                                 "/termos",
                                 "/cardapio",
                                 "/acesso-negado",
@@ -192,3 +193,4 @@ public class SecurityConfig {
         return http.build();
     }
 }
+    

@@ -26,30 +26,28 @@
 
       <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
         <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
-
-        <span class="ms-3">
-                    <span class="brand-title d-block">Komorebi</span>
-                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
-                </span>
+        <span>
+          <span class="brand-title d-block">Komorebi</span>
+          <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+        </span>
       </a>
 
       <button class="navbar-toggler" type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarNav"
-              aria-controls="navbarNav"
-              aria-expanded="false"
+              data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false"
               aria-label="Abrir menu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">Home</a>
+            <a class="nav-link active" th:href="@{/}" aria-current="page">Home</a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link active" th:href="@{/cardapio}" aria-current="page">Cardápio</a>
+            <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
           </li>
 
           <li class="nav-item">
@@ -59,16 +57,32 @@
           <li class="nav-item">
             <a class="nav-link nav-order" th:href="@{/delivery}">Pedir agora</a>
           </li>
+
+          <li class="nav-item" th:if="${clienteLogado != true}">
+            <a class="nav-link" th:href="@{/login}" title="Entrar na conta">
+              <span aria-hidden="true">👤</span>
+              Entrar
+            </a>
+          </li>
+
+          <li class="nav-item" th:if="${clienteLogado == true}">
+            <form th:action="@{/logout}" method="post" class="m-0">
+              <button type="submit" class="nav-link border-0 bg-transparent"
+                      title="Sair da conta">
+                <span aria-hidden="true">↪</span>
+                Sair
+              </button>
+            </form>
+          </li>
+
         </ul>
       </div>
-
     </div>
   </nav>
 </header>
 
 <main>
 
-  <!-- HERO -->
   <section class="menu-hero">
     <div class="container">
       <p class="eyebrow">SELEÇÃO KOMOREBI</p>
@@ -81,7 +95,7 @@
   <section class="menu-section container">
 
     <div class="section-heading">
-      <span>14 OPÇÕES</span>
+      <span>15 OPÇÕES</span>
       <h2>Pratos</h2>
       <p>Entradas, combinados, pratos quentes, sushi e sashimi.</p>
     </div>
@@ -143,7 +157,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO7.png}" alt="Ramen da Casa" loading="lazy">
+        <img th:src="@{/img/pratos/RAMEN.png}" alt="Ramen da Casa" loading="lazy">
         <div class="menu-card-content">
           <h3>Ramen da Casa</h3>
           <p>Caldo encorpado, massa artesanal, ovo marinado e vegetais.</p>
@@ -152,7 +166,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO8.png}" alt="Tonkatsu Teishoku" loading="lazy">
+        <img th:src="@{/img/pratos/hot-roll.jpg}" alt="Tonkatsu Teishoku" loading="lazy">
         <div class="menu-card-content">
           <h3>Tonkatsu Teishoku</h3>
           <p>Lombo empanado em panko, arroz, missoshiru e repolho.</p>
@@ -161,7 +175,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO9.png}" alt="Temaki de Salmão" loading="lazy">
+        <img th:src="@{/img/pratos/temaki-salmao.jpg}" alt="Temaki de Salmão" loading="lazy">
         <div class="menu-card-content">
           <h3>Temaki de Salmão</h3>
           <p>Cone de alga com arroz, salmão fresco, cebolinha e cream cheese.</p>
@@ -170,7 +184,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO10.png}" alt="Hot Roll Especial" loading="lazy">
+        <img th:src="@{/img/pratos/hot-roll.jpg}" alt="Hot Roll Especial" loading="lazy">
         <div class="menu-card-content">
           <h3>Hot Roll Especial</h3>
           <p>10 unidades crocantes com salmão, cream cheese e tarê.</p>
@@ -179,7 +193,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO1.png}" alt="Yakisoba Tradicional" loading="lazy">
+        <img th:src="@{/img/pratos/yakisoba.jpg}" alt="Yakisoba Tradicional" loading="lazy">
         <div class="menu-card-content">
           <h3>Yakisoba Tradicional</h3>
           <p>Macarrão, legumes, carne e frango ao molho oriental.</p>
@@ -188,7 +202,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO2.png}" alt="Gyoza Suíno" loading="lazy">
+        <img th:src="@{/img/pratos/gyoza.jpg}" alt="Gyoza Suíno" loading="lazy">
         <div class="menu-card-content">
           <h3>Gyoza Suíno</h3>
           <p>6 pasteizinhos japoneses grelhados, recheados com carne suína.</p>
@@ -197,7 +211,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO3.png}" alt="Shimeji na Manteiga" loading="lazy">
+        <img th:src="@{/img/pratos/shimeji.jpg}" alt="Shimeji na Manteiga" loading="lazy">
         <div class="menu-card-content">
           <h3>Shimeji na Manteiga</h3>
           <p>Cogumelos salteados com manteiga, shoyu e cebolinha.</p>
@@ -206,7 +220,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO4.png}" alt="Poke de Salmão" loading="lazy">
+        <img th:src="@{/img/pratos/poke-salmao.jpg}" alt="Poke de Salmão" loading="lazy">
         <div class="menu-card-content">
           <h3>Poke de Salmão</h3>
           <p>Arroz, salmão, sunomono, manga, edamame e molho tarê.</p>
@@ -215,7 +229,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO5.png}" alt="Teppanyaki de Salmão" loading="lazy">
+        <img th:src="@{/img/pratos/teppanyaki-salmao.jpg}" alt="Teppanyaki de Salmão" loading="lazy">
         <div class="menu-card-content">
           <h3>Teppanyaki de Salmão</h3>
           <p>Salmão grelhado na chapa com legumes e arroz japonês.</p>
@@ -238,7 +252,7 @@
     <div class="menu-grid">
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO6.png}" alt="Sorvete de Matcha" loading="lazy">
+        <img th:src="@{/img/pratos/DOROYAKI.png}" alt="Sorvete de Matcha" loading="lazy">
         <div class="menu-card-content">
           <h3>Sorvete de Matcha</h3>
           <p>Duas bolas de sorvete artesanal de chá verde.</p>
@@ -247,7 +261,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO7.png}" alt="Kakigori de Morango" loading="lazy">
+        <img th:src="@{/img/RASPADINHA.png}" alt="Kakigori de Morango" loading="lazy">
         <div class="menu-card-content">
           <h3>Kakigori de Morango</h3>
           <p>Gelo raspado com calda artesanal e leite condensado.</p>
@@ -256,7 +270,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO8.png}" alt="Mochi Trio" loading="lazy">
+        <img th:src="@{/img/pratos/mochi-trio.jpg}" alt="Mochi Trio" loading="lazy">
         <div class="menu-card-content">
           <h3>Mochi Trio</h3>
           <p>Três mochis nos sabores matcha, morango e chocolate.</p>
@@ -265,7 +279,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO9.png}" alt="Dorayaki" loading="lazy">
+        <img th:src="@{/img/pratos/DOROYAKI.png}" alt="Dorayaki" loading="lazy">
         <div class="menu-card-content">
           <h3>Dorayaki</h3>
           <p>Panquecas japonesas macias recheadas com doce de feijão azuki.</p>
@@ -274,7 +288,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO10.png}" alt="Tempurá de Sorvete" loading="lazy">
+        <img th:src="@{/img/pratos/tempura-sorvete.jpg}" alt="Tempurá de Sorvete" loading="lazy">
         <div class="menu-card-content">
           <h3>Tempurá de Sorvete</h3>
           <p>Sorvete de creme empanado, com calda de chocolate.</p>
@@ -283,7 +297,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO1.png}" alt="Cheesecake de Yuzu" loading="lazy">
+        <img th:src="@{/img/pratos/cheesecake-yuzu.jpg}" alt="Cheesecake de Yuzu" loading="lazy">
         <div class="menu-card-content">
           <h3>Cheesecake de Yuzu</h3>
           <p>Cheesecake leve com o aroma cítrico do yuzu.</p>
@@ -292,7 +306,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO2.png}" alt="Purin Japonês" loading="lazy">
+        <img th:src="@{/img/pratos/purin.jpg}" alt="Purin Japonês" loading="lazy">
         <div class="menu-card-content">
           <h3>Purin Japonês</h3>
           <p>Pudim japonês cremoso com caramelo delicado.</p>
@@ -301,7 +315,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO3.png}" alt="Taiyaki" loading="lazy">
+        <img th:src="@{/img/pratos/taiyaki.jpg}" alt="Taiyaki" loading="lazy">
         <div class="menu-card-content">
           <h3>Taiyaki</h3>
           <p>Massa em formato de peixe com recheio de creme ou azuki.</p>
@@ -310,7 +324,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO4.png}" alt="Dango Mitarashi" loading="lazy">
+        <img th:src="@{/img/pratos/dango-mitarashi.jpg}" alt="Dango Mitarashi" loading="lazy">
         <div class="menu-card-content">
           <h3>Dango Mitarashi</h3>
           <p>Bolinhos de arroz no espeto com calda agridoce de shoyu.</p>
@@ -319,7 +333,7 @@
       </article>
 
       <article class="menu-card">
-        <img th:src="@{/img/CARDAPIO5.png}" alt="Parfait de Matcha" loading="lazy">
+        <img th:src="@{/img/pratos/parfait-matcha.jpg}" alt="Parfait de Matcha" loading="lazy">
         <div class="menu-card-content">
           <h3>Parfait de Matcha</h3>
           <p>Camadas de creme, matcha, frutas, azuki e flocos crocantes.</p>
@@ -337,9 +351,11 @@
 
     <div class="footer-brand">
       <strong>Komorebi</strong>
-      <span>© <span data-current-year></span> — Culinária japonesa com tradição.</span>
+      <span>
+        © <span data-current-year></span>
+        — Culinária japonesa com tradição.
+      </span>
     </div>
-
 
     <div class="footer-links">
       <a th:href="@{/cardapio}">Cardápio</a>

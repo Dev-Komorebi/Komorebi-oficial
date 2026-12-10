@@ -1,0 +1,146 @@
+
+/* =========================================
+   MENSAGENS DE CONTATO - KOMOREBI
+========================================= */
+
+body {
+    background: #f5f1eb;
+    color: #302522;
+    font-family: Arial, sans-serif;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.admin-container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+/* CABEÇALHO */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: #651f2b;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar {
+    display: inline-block;
+    background: #651f2b;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.btn-voltar:hover {
+    background: #4d1720;
+    color: #fff;
+}
+
+/* CARD DE MENSAGEM */
+
+.mensagem-card {
+    background: #fff;
+    border: 1px solid #e5d8cf;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.mensagem-card h5 {
+    color: #651f2b;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* INFORMAÇÕES DO REMETENTE */
+
+.mensagem-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 25px;
+    margin-bottom: 15px;
+    color: #665b56;
+    font-size: 14px;
+}
+
+.mensagem-info strong {
+    color: #302522;
+}
+
+/* TEXTO DA MENSAGEM */
+
+.mensagem-texto {
+    background: #faf7f3;
+    border-left: 4px solid #a77b45;
+    border-radius: 5px;
+    padding: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 8px;
+}
+
+/* DATA DE ENVIO */
+
+.data-envio {
+    color: #82756e;
+    font-size: 13px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* ESTADO VAZIO */
+
+.vazio {
+    background: #fff;
+    border: 1px dashed #cbb9ad;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #756760;
+}
+
+.vazio h4 {
+    color: #651f2b;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .admin-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mensagem-card {
+        padding: 17px;
+    }
+
+    .mensagem-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

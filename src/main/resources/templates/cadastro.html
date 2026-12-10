@@ -29,43 +29,62 @@
 <!-- CABEÇALHO -->
 <header class="site-header">
     <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+
         <div class="container-fluid">
 
+            <!-- LOGO E IDENTIDADE -->
             <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
-                <img class="brand-logo"
-                     th:src="@{/img/logo.png}"
-                     alt="Logo Komorebi">
 
-                <span class="ms-3">
+                <img
+                        class="brand-logo"
+                        th:src="@{/img/logo.png}"
+                        alt="Logo Komorebi">
+
+                <span>
                     <span class="brand-title d-block">Komorebi</span>
-                    <span class="brand-sub d-block">
-                        O Japão clássico no seu paladar
-                    </span>
+                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
                 </span>
+
             </a>
 
-            <button class="navbar-toggler" type="button"
+            <!-- BOTÃO MOBILE -->
+            <button
+                    class="navbar-toggler"
+                    type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#navbarNav"
                     aria-controls="navbarNav"
                     aria-expanded="false"
                     aria-label="Abrir menu">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
+            <!-- LINKS DE NAVEGAÇÃO -->
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/}">Home</a>
+                        <a
+                                class="nav-link active"
+                                th:href="@{/}"
+                                aria-current="page">
+                            Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
+                        <a class="nav-link" th:href="@{/cardapio}">
+                            Cardápio
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/contato}">Contato</a>
+                        <a class="nav-link" th:href="@{/contato}">
+                            Contato
+                        </a>
                     </li>
 
                     <li class="nav-item">
@@ -74,9 +93,47 @@
                         </a>
                     </li>
 
+                    <!-- ENTRAR -->
+                    <li class="nav-item" th:if="${clienteLogado != true}">
+                        <a
+                                class="nav-link"
+                                th:href="@{/login}"
+                                title="Entrar na conta">
+
+                            <span aria-hidden="true">👤</span>
+                            Entrar
+
+                        </a>
+                    </li>
+
+                    <!-- SAIR -->
+                    <li class="nav-item" th:if="${clienteLogado == true}">
+
+                        <form
+                                th:action="@{/logout}"
+                                method="post"
+                                class="m-0">
+
+                            <button
+                                    type="submit"
+                                    class="nav-link border-0 bg-transparent"
+                                    title="Sair da conta">
+
+                                <span aria-hidden="true">↪</span>
+                                Sair
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
                 </ul>
+
             </div>
+
         </div>
+
     </nav>
 </header>
 

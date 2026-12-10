@@ -1,152 +1,9 @@
 
 /* =========================================================
    KOMOREBI — CARDÁPIO
-   Identidade visual baseada na HOME
+   Identidade visual alinhada à HOME e ao CONTATO
+   Navbar controlado exclusivamente pelo theme.css
    ========================================================= */
-
-
-/* =========================================================
-   NAVBAR
-   ========================================================= */
-
-.site-header {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  position: relative;
-  z-index: 10;
-}
-
-.site-header .navbar {
-  background: linear-gradient(135deg, #0d0d0d 0%, #241313 50%, #111111 100%) !important;
-  border-bottom: 3px solid var(--dourado);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
-  padding: 1rem 0 !important;
-}
-
-.site-header .navbar-brand {
-  color: var(--dourado-claro) !important;
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 1px;
-  margin-right: 3rem !important;
-}
-
-.site-header .navbar-brand:hover {
-  color: var(--dourado) !important;
-  text-shadow: 0 0 10px rgba(196, 154, 74, 0.3);
-}
-
-.site-header .brand-logo {
-  width: 68px;
-  height: 68px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--creme-escuro);
-  box-shadow: 0 0 12px rgba(241, 231, 210, 0.15);
-  transition: 0.3s ease;
-}
-
-.site-header .brand-logo:hover {
-  transform: scale(1.05);
-}
-
-.site-header .brand-title {
-  color: var(--dourado-claro);
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.site-header .brand-sub {
-  color: var(--texto-secundario) !important;
-  font-size: 0.82rem;
-}
-
-.site-header .navbar-toggler {
-  border: 1px solid var(--dourado) !important;
-  border-radius: 12px;
-}
-
-.site-header .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.2);
-}
-
-.site-header .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23e0bd70' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-.site-header .navbar-collapse {
-  padding-top: 0;
-}
-
-.site-header .navbar-nav {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.site-header .nav-item {
-  display: flex;
-  align-items: center;
-}
-
-.site-header .nav-link {
-  color: #ded3c0 !important;
-  font-weight: 500;
-  padding: 10px 20px !important;
-  border: 1px solid transparent !important;
-  border-radius: 50px !important;
-  margin: 0 0.2rem;
-  white-space: nowrap;
-  background: transparent !important;
-  box-shadow: none !important;
-  transition: 0.25s ease;
-}
-
-/* TODOS OS LINKS NO HOVER */
-
-.site-header .nav-link:hover {
-  background-color: var(--vermelho-escuro) !important;
-  color: var(--dourado-claro) !important;
-  border-color: rgba(196, 154, 74, 0.4) !important;
-}
-
-/* LINK ATIVO SEM FUNDO VERMELHO */
-
-.site-header .navbar-nav .nav-link.active,
-.site-header .navbar-nav .nav-link.active:focus {
-  background: transparent !important;
-  color: #ded3c0 !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-}
-
-/* LINK ATIVO NO HOVER */
-
-.site-header .navbar-nav .nav-link.active:hover {
-  background-color: var(--vermelho-escuro) !important;
-  color: var(--dourado-claro) !important;
-  border-color: rgba(196, 154, 74, 0.4) !important;
-}
-
-/* PEDIR AGORA SEM DESTAQUE PERMANENTE */
-
-.site-header .navbar-nav .nav-link.nav-order,
-.site-header .navbar-nav .nav-link.nav-order:focus {
-  background: transparent !important;
-  color: #ded3c0 !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-}
-
-.site-header .navbar-nav .nav-link.nav-order:hover {
-  background-color: var(--vermelho-escuro) !important;
-  color: var(--dourado-claro) !important;
-  border-color: rgba(196, 154, 74, 0.4) !important;
-}
 
 
 /* =========================================================
@@ -157,10 +14,12 @@
   position: relative;
   padding: 75px 20px;
   text-align: center;
+
   background:
           radial-gradient(circle at 15% 10%, rgba(139, 30, 36, 0.22), transparent 28%),
           radial-gradient(circle at 85% 90%, rgba(196, 154, 74, 0.10), transparent 25%),
           linear-gradient(135deg, #171514 0%, #251b18 45%, #171515 100%);
+
   border-bottom: 1px solid rgba(196, 154, 74, 0.2);
 }
 
@@ -257,9 +116,12 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
+
   background: linear-gradient(145deg, #29211d, #191513);
+
   border: 1px solid rgba(196, 154, 74, 0.3);
   border-radius: 18px;
+
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
   transition: 0.3s ease;
 }
@@ -349,34 +211,10 @@
 
 
 /* =========================================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE — TABLETS
    ========================================================= */
 
 @media (max-width: 991px) {
-
-  .site-header .navbar-collapse {
-    padding-top: 1rem;
-    margin-top: 1rem;
-    border-top: 1px solid rgba(196, 154, 74, 0.2);
-  }
-
-  .site-header .navbar-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    margin-left: 0;
-  }
-
-  .site-header .nav-item {
-    width: 100%;
-  }
-
-  .site-header .nav-link {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin: 0;
-  }
 
   .menu-section .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -389,32 +227,10 @@
 
 
 /* =========================================================
-   CELULARES
+   RESPONSIVIDADE — CELULARES
    ========================================================= */
 
 @media (max-width: 576px) {
-
-  .site-header .navbar-brand {
-    font-size: 1.1rem;
-    margin-right: 1rem !important;
-  }
-
-  .site-header .navbar {
-    padding: 0.75rem 0 !important;
-  }
-
-  .site-header .brand-logo {
-    width: 52px;
-    height: 52px;
-  }
-
-  .site-header .brand-title {
-    font-size: 1rem;
-  }
-
-  .site-header .brand-sub {
-    font-size: 0.65rem;
-  }
 
   .menu-hero {
     padding: 50px 15px;
@@ -455,15 +271,12 @@
 @media (prefers-reduced-motion: reduce) {
 
   .menu-section .menu-card,
-  .menu-section .menu-card img,
-  .site-header .brand-logo,
-  .site-header .nav-link {
-    transition: none;
+  .menu-section .menu-card img {
+    transition: none !important;
   }
 
   .menu-section .menu-card:hover,
-  .menu-section .menu-card:hover img,
-  .site-header .brand-logo:hover {
+  .menu-section .menu-card:hover img {
     transform: none;
   }
 }

@@ -60,14 +60,14 @@ a {
   z-index: 10;
 }
 
-.navbar {
+.site-header .navbar {
   background: linear-gradient(135deg, #0d0d0d 0%, #241313 50%, #111111 100%) !important;
   border-bottom: 3px solid var(--dourado);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
   padding: 1rem 0 !important;
 }
 
-.navbar-brand {
+.site-header .navbar-brand {
   color: var(--dourado-claro) !important;
   font-weight: 700;
   font-size: 1.3rem;
@@ -75,7 +75,7 @@ a {
   margin-right: 3rem !important;
 }
 
-.navbar-brand:hover {
+.site-header .navbar-brand:hover {
   color: var(--dourado) !important;
   text-shadow: 0 0 10px rgba(196, 154, 74, 0.3);
 }
@@ -105,24 +105,24 @@ a {
   font-size: 0.82rem;
 }
 
-.navbar-toggler {
+.site-header .navbar-toggler {
   border: 1px solid var(--dourado) !important;
   border-radius: 12px;
 }
 
-.navbar-toggler:focus {
+.site-header .navbar-toggler:focus {
   box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.2);
 }
 
-.navbar-toggler-icon {
+.site-header .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23e0bd70' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-.navbar-collapse {
+.site-header .navbar-collapse {
   padding-top: 1rem;
 }
 
-.navbar-nav {
+.site-header .navbar-nav {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -130,45 +130,105 @@ a {
   margin-left: auto;
 }
 
-.nav-item {
+.site-header .nav-item {
   display: flex;
   align-items: center;
 }
 
-.nav-link {
+/* LINKS DA NAVBAR */
+
+.site-header .navbar-nav .nav-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
   color: #ded3c0 !important;
   font-weight: 500;
   padding: 10px 20px !important;
+
+  background: transparent !important;
   border: 1px solid transparent;
   border-radius: 50px !important;
+
   margin: 0 0.2rem;
   white-space: nowrap;
-  transition: 0.25s ease;
+
+  transition:
+          background 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease,
+          transform 0.3s ease;
 }
 
-.nav-link:hover {
-  background-color: var(--vermelho-escuro);
+/* LINKS NORMAIS */
+
+.site-header .navbar-nav .nav-link:not(.active):not(.nav-order):hover,
+.site-header .navbar-nav .nav-link:not(.active):not(.nav-order):focus-visible {
+  background-color: var(--vermelho-escuro) !important;
   color: var(--dourado-claro) !important;
   border-color: rgba(196, 154, 74, 0.4);
 }
 
-.nav-link.active {
-  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+/* HOME — SEM FUNDO FIXO */
+
+.site-header .navbar-nav .nav-link.active {
+  background: transparent !important;
+  color: #ded3c0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 50px !important;
+}
+
+/* HOME — ANIMAÇÃO AO INTERAGIR */
+
+.site-header .navbar-nav .nav-link.active:hover,
+.site-header .navbar-nav .nav-link.active:focus-visible {
+  background: linear-gradient(
+          135deg,
+          var(--vermelho),
+          var(--vermelho-escuro)
+  ) !important;
+
   color: white !important;
   border: 1px solid var(--dourado) !important;
-  border-radius: 50px !important;
+  transform: translateY(-2px);
 }
 
-.nav-link.nav-order {
-  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+.site-header .navbar-nav .nav-link.active:active {
+  background: var(--vermelho) !important;
   color: white !important;
-  border: 1px solid var(--dourado);
+  border-color: var(--dourado) !important;
+  transform: scale(0.96);
+}
+
+/* PEDIR AGORA — SEM FUNDO FIXO */
+
+.site-header .navbar-nav .nav-link.nav-order {
+  background: transparent !important;
+  color: #ded3c0 !important;
+  border: 1px solid transparent !important;
   border-radius: 50px !important;
 }
 
-.nav-link.nav-order:hover {
-  background: var(--dourado);
-  color: var(--preto) !important;
+/* PEDIR AGORA — ANIMAÇÃO AO INTERAGIR */
+
+.site-header .navbar-nav .nav-link.nav-order:hover,
+.site-header .navbar-nav .nav-link.nav-order:focus-visible {
+  background: linear-gradient(
+          135deg,
+          var(--vermelho),
+          var(--vermelho-escuro)
+  ) !important;
+
+  color: white !important;
+  border: 1px solid var(--dourado) !important;
+  transform: translateY(-2px);
+}
+
+.site-header .navbar-nav .nav-link.nav-order:active {
+  background: var(--vermelho) !important;
+  color: white !important;
+  border-color: var(--dourado) !important;
+  transform: scale(0.96);
 }
 
 /* =========================================================
@@ -931,26 +991,27 @@ a {
    ========================================================= */
 
 @media (max-width: 991px) {
-  .navbar-collapse {
+  .site-header .navbar-collapse {
     padding-top: 1rem;
     margin-top: 1rem;
     border-top: 1px solid rgba(196, 154, 74, 0.2);
   }
 
-  .navbar-nav {
+  .site-header .navbar-nav {
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
     margin-left: 0;
   }
 
-  .nav-item {
+  .site-header .nav-item {
     width: 100%;
   }
 
-  .nav-link {
-    display: block;
+  .site-header .navbar-nav .nav-link {
+    display: flex;
     width: 100%;
+    justify-content: center;
     text-align: center;
     margin: 0;
   }
@@ -996,16 +1057,16 @@ a {
 }
 
 @media (max-width: 576px) {
-  .navbar-brand {
+  .site-header .navbar-brand {
     font-size: 1.1rem;
     margin-right: 1rem !important;
   }
 
-  .navbar {
+  .site-header .navbar {
     padding: 0.75rem 0 !important;
   }
 
-  .navbar-collapse {
+  .site-header .navbar-collapse {
     padding-top: 0.75rem;
   }
 
@@ -1125,4 +1186,113 @@ a {
   .menu-card img {
     height: 210px;
   }
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   HOME — TIPOGRAFIA EM NEGRITO
+   Alinhada ao visual da página Delivery
+   ========================================================= */
+
+/* =========================================================
+   HOME — TIPOGRAFIA EM NEGRITO
+   Padrão visual semelhante à página DELIVERY
+   ========================================================= */
+
+/* NAVBAR */
+.site-header .navbar-brand,
+.site-header .brand-title,
+.site-header .nav-link {
+  font-weight: 700 !important;
+}
+
+.brand-sub {
+  font-weight: 600 !important;
+}
+
+/* HERO */
+.hero .eyebrow {
+  font-weight: 700 !important;
+}
+
+.hero .display-title {
+  font-weight: 700 !important;
+}
+
+.hero .lead-copy {
+  font-weight: 600 !important;
+}
+
+.hero-actions .btn-brand,
+.hero-actions .btn-ghost {
+  font-weight: 700 !important;
+}
+
+.hero-proof span {
+  font-weight: 600 !important;
+}
+
+.hero-badge {
+  font-weight: 600 !important;
+}
+
+.hero-badge strong {
+  font-weight: 700 !important;
+}
+
+/* TÍTULOS E INTRODUÇÕES DAS SEÇÕES */
+.section-intro .eyebrow,
+.section-intro .section-heading {
+  font-weight: 700 !important;
+}
+
+.section-intro > p {
+  font-weight: 600 !important;
+}
+
+/* CARDS DE PRINCÍPIOS */
+.feature-number,
+.feature-card h3 {
+  font-weight: 700 !important;
+}
+
+.feature-card p {
+  font-weight: 600 !important;
+}
+
+/* PRATOS EM DESTAQUE */
+.dish-preview-info h3,
+.dish-preview-info span {
+  font-weight: 700 !important;
+}
+
+/* BOTÕES */
+.btn-brand,
+.btn-ghost,
+.btn-primary {
+  font-weight: 700 !important;
+}
+
+/* RODAPÉ */
+.site-footer strong,
+.footer-brand strong {
+  font-weight: 700 !important;
+}
+
+.site-footer a,
+.footer-links a {
+  font-weight: 600 !important;
 }

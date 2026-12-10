@@ -25,46 +25,111 @@
 
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+
     <div class="container-fluid">
 
+      <!-- LOGO E IDENTIDADE -->
       <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
-        <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
-        <span class="ms-3">
-          <span class="brand-title d-block">Komorebi</span>
-          <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
-        </span>
+
+        <img
+                class="brand-logo"
+                th:src="@{/img/logo.png}"
+                alt="Logo Komorebi">
+
+        <span>
+                    <span class="brand-title d-block">Komorebi</span>
+                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+                </span>
+
       </a>
 
-      <button class="navbar-toggler"
+      <!-- BOTÃO MOBILE -->
+      <button
+              class="navbar-toggler"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarNav"
               aria-controls="navbarNav"
               aria-expanded="false"
               aria-label="Abrir menu">
+
         <span class="navbar-toggler-icon"></span>
+
       </button>
 
+      <!-- LINKS DE NAVEGAÇÃO -->
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">Home</a>
+            <a
+                    class="nav-link active"
+                    th:href="@{/}"
+                    aria-current="page">
+              Home
+            </a>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
+            <a class="nav-link" th:href="@{/cardapio}">
+              Cardápio
+            </a>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/contato}">Contato</a>
+            <a class="nav-link" th:href="@{/contato}">
+              Contato
+            </a>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link nav-order active"
-               th:href="@{/delivery}"
-               aria-current="page">Pedir agora</a>
+            <a class="nav-link nav-order" th:href="@{/delivery}">
+              Pedir agora
+            </a>
           </li>
+
+          <!-- ENTRAR -->
+          <li class="nav-item" th:if="${clienteLogado != true}">
+            <a
+                    class="nav-link"
+                    th:href="@{/login}"
+                    title="Entrar na conta">
+
+              <span aria-hidden="true">👤</span>
+              Entrar
+
+            </a>
+          </li>
+
+          <!-- SAIR -->
+          <li class="nav-item" th:if="${clienteLogado == true}">
+
+            <form
+                    th:action="@{/logout}"
+                    method="post"
+                    class="m-0">
+
+              <button
+                      type="submit"
+                      class="nav-link border-0 bg-transparent"
+                      title="Sair da conta">
+
+                <span aria-hidden="true">↪</span>
+                Sair
+
+              </button>
+
+            </form>
+
+          </li>
+
         </ul>
+
       </div>
 
     </div>
+
   </nav>
 </header>
 
@@ -197,10 +262,9 @@
                    data-price="37"
                    th:data-id="${produtoIds['Ramen da Casa']}">
 
-            <img th:src="@{/img/CARDAPIO9.png}"
+            <img th:src="@{/img/pratos/RAMEN.png}"
                  alt="Ramen da Casa"
                  loading="lazy">
-
             <div class="product-copy">
               <h3>Ramen da Casa</h3>
               <p>Caldo encorpado, massa artesanal, ovo marinado e vegetais.</p>
@@ -215,7 +279,7 @@
                    data-price="35.99"
                    th:data-id="${produtoIds['Tonkatsu Teishoku']}">
 
-            <img th:src="@{/img/CARDAPIO10.png}"
+            <img th:src="@{/img/pratos/hot-roll.jpg}"
                  alt="Tonkatsu Teishoku"
                  loading="lazy">
 
@@ -433,7 +497,7 @@
                    data-price="22"
                    th:data-id="${produtoIds['Sorvete de Matcha']}">
 
-            <img th:src="@{/img/CARDAPIO7.png}"
+            <img th:src="@{/img/pratos/DOROYAKI.png}"
                  alt="Sorvete de Matcha"
                  loading="lazy">
 
@@ -451,7 +515,7 @@
                    data-price="18"
                    th:data-id="${produtoIds['Kakigori de Morango']}">
 
-            <img th:src="@{/img/CARDAPIO8.png}"
+            <img th:src="@{/img/RASPADINHA.png}"
                  alt="Kakigori de Morango"
                  loading="lazy">
 
@@ -487,7 +551,7 @@
                    data-price="16"
                    th:data-id="${produtoIds['Dorayaki']}">
 
-            <img th:src="@{/img/pratos/dorayaki.jpg}"
+            <img th:src="@{/img/pratos/RAMEN.png}"
                  alt="Dorayaki"
                  loading="lazy">
 

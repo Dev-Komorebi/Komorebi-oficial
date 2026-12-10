@@ -40,9 +40,12 @@
 
 <main class="adm-main">
 
+  <!-- INTRODUÇÃO -->
   <section class="adm-intro">
     <span class="adm-label">ADMINISTRAÇÃO</span>
+
     <h1>Painel administrativo</h1>
+
     <p>
       Gerencie o estoque, acompanhe os pedidos e visualize
       as informações gerais do restaurante Komorebi.
@@ -62,40 +65,86 @@
       <article class="adm-card">
         <div class="adm-card-icon">🍱</div>
         <h3>Produtos cadastrados</h3>
+
         <p class="adm-number"
            id="total-produtos"
            th:text="${totalProdutos}">0</p>
+
         <span>Produtos no cardápio</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">👥</div>
         <h3>Clientes cadastrados</h3>
+
         <p class="adm-number"
            id="total-clientes"
            th:text="${totalClientes}">0</p>
-        <span>Clientes registrados</span>
+
+        <span>Somente usuários com perfil de cliente</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">🛍️</div>
         <h3>Total de pedidos</h3>
+
         <p class="adm-number"
            id="total-pedidos"
            th:text="${totalPedidos}">0</p>
+
         <span>Pedidos registrados</span>
       </article>
 
       <article class="adm-card">
         <div class="adm-card-icon">⚠️</div>
         <h3>Estoque baixo</h3>
+
         <p class="adm-number"
            id="total-estoque-baixo"
            th:text="${totalEstoqueBaixo}">0</p>
+
         <span>Produtos com até 5 unidades</span>
       </article>
 
     </div>
+
+  </section>
+
+  <!-- MENSAGENS DE CONTATO -->
+  <section class="adm-management">
+
+    <div class="adm-section-title">
+      <h2>Atendimento</h2>
+
+      <p>
+        Consulte as mensagens enviadas pelos visitantes
+        do Komorebi.
+      </p>
+    </div>
+
+    <div class="adm-cards">
+
+      <article class="adm-card">
+
+        <div class="adm-card-icon">✉️</div>
+
+        <h3>Mensagens de contato</h3>
+
+        <p class="adm-number">📩</p>
+
+        <span>
+                    Visualize as mensagens recebidas pelo formulário.
+                </span>
+
+        <a th:href="@{/admin/mensagens}"
+           class="adm-message-link">
+          Visualizar mensagens
+        </a>
+
+      </article>
+
+    </div>
+
   </section>
 
   <!-- ESTOQUE -->
@@ -103,6 +152,7 @@
 
     <div class="adm-section-title">
       <h2>Controle de estoque</h2>
+
       <p>
         Acompanhe a quantidade disponível de cada produto
         e realize reposições simuladas.
@@ -126,8 +176,10 @@
     <div class="adm-stock-alert"
          id="alerta-estoque-baixo"
          th:hidden="${totalEstoqueBaixo == 0}">
+
       Atenção! Existem produtos com estoque baixo ou zerado.
       Confira a tabela abaixo.
+
     </div>
 
     <div class="adm-table-container">
@@ -190,6 +242,7 @@
           </td>
 
           <td>
+
             <form class="adm-restock-form"
                   th:action="@{/admin/estoque/repor/{id}(id=${produto.id})}"
                   method="post">
@@ -206,12 +259,15 @@
               <button type="submit">Repor</button>
 
             </form>
+
           </td>
 
         </tr>
 
         <tr th:if="${#lists.isEmpty(produtos)}">
-          <td colspan="7">Nenhum produto cadastrado.</td>
+          <td colspan="7">
+            Nenhum produto cadastrado.
+          </td>
         </tr>
 
         </tbody>
@@ -260,6 +316,7 @@
                         <span th:if="${pedido.dataPedido != null}"
                               th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">
                         </span>
+
             <span th:unless="${pedido.dataPedido != null}">-</span>
           </td>
 
@@ -267,6 +324,7 @@
                         <span th:if="${pedido.horaPedido != null}"
                               th:text="${#temporals.format(pedido.horaPedido, 'HH:mm')}">
                         </span>
+
             <span th:unless="${pedido.horaPedido != null}">-</span>
           </td>
 
@@ -304,6 +362,7 @@
 
   </section>
 
+  <!-- SEGURANÇA -->
   <section class="adm-security">
     <p>
       Área administrativa restrita.
@@ -313,7 +372,9 @@
 
 </main>
 
+<!-- RODAPÉ -->
 <footer class="adm-footer">
+
   <div class="adm-footer-container">
 
     <p>
@@ -327,8 +388,10 @@
     </div>
 
   </div>
+
 </footer>
 
+<!-- ATUALIZAÇÃO AUTOMÁTICA DO PAINEL -->
 <script>
   document.addEventListener("DOMContentLoaded", () => {
 
@@ -365,7 +428,8 @@
         const celula = document.createElement("td");
 
         celula.colSpan = 6;
-        celula.textContent = "Nenhum pedido registrado até o momento.";
+        celula.textContent =
+                "Nenhum pedido registrado até o momento.";
 
         linha.appendChild(celula);
         tabelaPedidos.appendChild(linha);
@@ -393,7 +457,9 @@
         linha.appendChild(celulaStatus);
 
         tabelaPedidos.appendChild(linha);
+
       });
+
     }
 
     async function atualizarPainel() {
@@ -416,13 +482,18 @@
         });
 
         if (!resposta.ok) {
-          throw new Error("Falha ao consultar os dados do painel.");
+          throw new Error(
+                  "Falha ao consultar os dados do painel."
+          );
         }
 
         const dados = await resposta.json();
 
         totalProdutos.textContent = dados.totalProdutos;
+
+        // Somente usuários CLIENTE são contabilizados.
         totalClientes.textContent = dados.totalClientes;
+
         totalPedidos.textContent = dados.totalPedidos;
         totalEstoqueBaixo.textContent = dados.totalEstoqueBaixo;
 
@@ -433,12 +504,17 @@
 
       } catch (erro) {
 
-        console.error("Erro ao atualizar painel Komorebi:", erro);
+        console.error(
+                "Erro ao atualizar painel Komorebi:",
+                erro
+        );
 
       } finally {
 
         atualizacaoEmAndamento = false;
+
       }
+
     }
 
     atualizarPainel();

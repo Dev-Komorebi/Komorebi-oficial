@@ -23,4 +23,7 @@ public interface ClienteRepository extends JpaRepository<Cliente, Long> {
 
     // Verificar CPF cadastrado
     boolean existsByCpfBusca(String cpfBusca);
+
+    // Contar somente usuários com perfil CLIENTE
+    long countByTipoUsuarioIgnoreCase(String tipoUsuario);
 }

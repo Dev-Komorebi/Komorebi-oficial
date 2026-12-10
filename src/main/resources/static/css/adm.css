@@ -501,3 +501,23 @@ input {
         gap: 13px;
     }
 }
+/* =========================================
+   ACESSO ÀS MENSAGENS DE CONTATO
+========================================= */
+
+.adm-message-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #651f2b;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.adm-message-link:hover {
+    background: #4d1720;
+    color: #fff;
+}

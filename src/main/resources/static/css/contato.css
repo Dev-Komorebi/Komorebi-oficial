@@ -1,283 +1,116 @@
 
 /* =========================================================
-   KOMOREBI — CONTATO
-   Identidade visual baseada na HOME
-   ========================================================= */
-
-
-/* =========================================================
-   CONFIGURAÇÕES GERAIS
-   ========================================================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "Noto Sans JP", sans-serif;
-  background-color: var(--preto);
-  color: var(--texto);
-}
-
-a {
-  transition: color 0.25s ease, background-color 0.25s ease;
-}
-
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
-}
-
-
-/* =========================================================
-   HERO — CONTATO
+   PÁGINA DE CONTATO
    ========================================================= */
 
 .page-hero {
-  position: relative;
-  padding: 75px 20px 55px;
+  width: min(850px, 90%);
+  margin: 0 auto;
+  padding: 55px 20px 25px;
   text-align: center;
-  overflow: hidden;
 }
 
-.page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-          radial-gradient(
-                  circle at 15% 20%,
-                  rgba(139, 30, 36, 0.18),
-                  transparent 30%
-          ),
-          radial-gradient(
-                  circle at 85% 80%,
-                  rgba(196, 154, 74, 0.08),
-                  transparent 30%
-          );
-  pointer-events: none;
-}
-
-.container-narrow {
-  width: min(1100px, calc(100% - 40px));
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.eyebrow {
-  position: relative;
-  display: inline-block;
-  color: var(--dourado);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
+.page-hero .eyebrow {
+  margin-bottom: 12px;
 }
 
 .page-title {
-  position: relative;
-  color: var(--texto);
-  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--dourado-claro);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
   font-weight: 700;
-  letter-spacing: 1px;
-  margin: 0 0 20px;
+  margin-bottom: 12px;
 }
 
-.page-title::after {
-  content: "";
-  display: block;
-  width: 85px;
-  height: 3px;
-  margin: 20px auto 0;
-  background: linear-gradient(
-          90deg,
-          var(--vermelho),
-          var(--dourado),
-          var(--vermelho)
-  );
-  border-radius: 10px;
-}
-
-.lead-copy {
-  position: relative;
-  max-width: 650px;
+.page-hero .lead-copy {
+  max-width: 600px;
   margin: 0 auto;
   color: var(--texto-secundario);
-  font-size: 1rem;
   line-height: 1.8;
 }
 
-
 /* =========================================================
-   ÁREA PRINCIPAL
+   CONTEÚDO PRINCIPAL
    ========================================================= */
 
 .contact-layout {
+  width: min(1000px, 90%);
+  margin: 20px auto 75px;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 30px;
-  padding-top: 20px;
-  padding-bottom: 80px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  grid-template-areas: "form info";
+  align-items: start;
+  gap: 22px;
 }
 
-
-/* =========================================================
-   PAINEL DE INFORMAÇÕES
-   ========================================================= */
-
-.contact-panel,
 .form-panel {
-  position: relative;
-  background: linear-gradient(
-          145deg,
-          #211d1a 0%,
-          #2a211d 50%,
-          #1b1917 100%
-  );
-  border: 1px solid rgba(196, 154, 74, 0.28);
-  border-radius: 8px;
-  padding: 35px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  grid-area: form;
 }
 
 .contact-panel {
-  overflow: hidden;
+  grid-area: info;
+}
+
+/* =========================================================
+   PAINÉIS
+   ========================================================= */
+
+.form-panel,
+.contact-panel {
+  min-width: 0;
+  padding: 26px;
+  background: linear-gradient(145deg, #26201d, #1b1715);
+  border: 1px solid rgba(196, 154, 74, 0.25);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.form-panel {
+  border-top: 2px solid var(--dourado);
+}
+
+.contact-panel {
+  border-top: 2px solid var(--vermelho);
 }
 
 .panel-heading {
-  margin-bottom: 30px;
+  margin-bottom: 23px;
 }
 
 .panel-eyebrow {
   display: block;
   color: var(--dourado);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .panel-title {
   color: var(--dourado-claro);
-  font-size: 1.65rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  margin: 0 0 12px;
+  margin-bottom: 8px;
 }
 
 .panel-copy {
   color: var(--texto-secundario);
-  font-size: 0.92rem;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-}
-
-.contact-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  color: var(--dourado-claro);
-  background: rgba(139, 30, 36, 0.2);
-  border: 1px solid rgba(196, 154, 74, 0.35);
-  border-radius: 6px;
-  font-size: 1.1rem;
-}
-
-.contact-item h3,
-.contact-item h4 {
-  color: var(--dourado-claro);
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin: 0 0 7px;
-}
-
-.contact-item p {
-  color: var(--texto-secundario);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   line-height: 1.7;
   margin: 0;
 }
 
-.contact-item a {
-  color: var(--dourado);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.contact-item a:hover {
-  color: var(--dourado-claro);
-  text-decoration: underline;
-}
-
-.contact-decoration {
-  position: absolute;
-  right: -35px;
-  bottom: -45px;
-  width: 150px;
-  height: 150px;
-  border: 1px solid rgba(196, 154, 74, 0.12);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.contact-decoration::before {
-  content: "";
-  position: absolute;
-  inset: 15px;
-  border: 1px solid rgba(196, 154, 74, 0.12);
-  border-radius: 50%;
-}
-
-
 /* =========================================================
-   PAINEL DO FORMULÁRIO
+   CAMPOS DO FORMULÁRIO
    ========================================================= */
-
-.form-panel {
-  padding: 35px;
-}
-
-.demo-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 
 .field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 17px 15px;
 }
 
 .field-group {
-  display: flex;
-  flex-direction: column;
   min-width: 0;
-  gap: 8px;
 }
 
 .field-full {
@@ -285,234 +118,230 @@ select {
 }
 
 .form-label {
-  color: var(--dourado-claro);
-  font-size: 0.9rem;
+  display: block;
+  color: var(--creme-escuro);
+  font-size: 0.82rem;
   font-weight: 600;
+  margin-bottom: 7px;
 }
 
-.form-control {
+.contact-form .form-control,
+.contact-form .form-select {
   width: 100%;
-  min-height: 46px;
-  padding: 12px 14px;
+  min-height: 44px;
+  padding: 10px 12px;
   color: var(--texto);
-  background-color: #171513;
-  border: 1px solid #594330;
-  border-radius: 5px;
-  outline: none;
-  font-size: 0.9rem;
+  background-color: #171412;
+  border: 1px solid #514438;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
   transition: 0.25s ease;
 }
 
-.form-control::placeholder {
-  color: #8f8578;
+.contact-form .form-control::placeholder {
+  color: #928779;
 }
 
-.form-control:focus {
-  color: var(--texto);
-  background-color: #221f1b;
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  color: white;
+  background-color: #211b18;
   border-color: var(--dourado);
-  box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.13);
+  box-shadow: 0 0 0 3px rgba(196, 154, 74, 0.12);
+  outline: none;
 }
 
-textarea.form-control {
-  min-height: 140px;
-  resize: vertical;
+.contact-form .form-select {
+  color: var(--texto-secundario);
+  cursor: pointer;
 }
 
-select.form-control {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e0bd70' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 15px 12px;
-  padding-right: 40px;
-}
-
-select.form-control option {
+.contact-form .form-select option {
+  background-color: #211b18;
   color: var(--texto);
-  background-color: var(--carvao);
 }
+
+.contact-form textarea.form-control {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   OBSERVAÇÃO E BOTÃO
+   ========================================================= */
 
 .form-note {
   color: var(--texto-secundario);
-  font-size: 0.82rem;
+  font-size: 0.74rem;
   line-height: 1.6;
-  margin: 0;
+  margin: 17px 0;
 }
-
-.form-note strong {
-  color: var(--dourado-claro);
-}
-
-
-/* =========================================================
-   BOTÃO ENVIAR
-   ========================================================= */
 
 .btn-send {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
-  min-height: 48px;
-  padding: 12px 32px;
-
+  gap: 13px;
+  padding: 11px 21px;
+  min-height: 43px;
   color: white;
   background: linear-gradient(
           135deg,
           var(--vermelho),
           var(--vermelho-escuro)
   );
-
   border: 1px solid var(--dourado);
-  border-radius: 5px;
-
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: 0.25s ease;
 }
 
 .btn-send:hover {
-  color: var(--dourado-claro);
-  background: var(--vinho);
-  box-shadow: 0 5px 18px rgba(139, 30, 36, 0.3);
+  color: var(--preto);
+  background: var(--dourado);
   transform: translateY(-2px);
-}
-
-.btn-send:active {
-  transform: translateY(0);
 }
 
 .btn-send:focus-visible {
   outline: 2px solid var(--dourado-claro);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
-.form-feedback {
-  display: none;
-  color: var(--dourado-claro);
-  font-size: 0.88rem;
-  margin-top: 5px;
+.send-arrow {
+  transition: transform 0.25s ease;
 }
 
+.btn-send:hover .send-arrow {
+  transform: translateX(4px);
+}
 
 /* =========================================================
-   FOOTER
+   ALERTAS
    ========================================================= */
 
-.site-footer {
-  width: 100%;
-  background: linear-gradient(
-          135deg,
-          #0b0b0b,
-          #241214,
-          #0e0e0e
-  );
-  border-top: 2px solid var(--dourado);
-  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.35);
-  padding: 35px 0;
+.form-panel .alert {
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 18px;
 }
 
-.footer-inner {
-  width: min(1100px, calc(100% - 40px));
-  margin: 0 auto;
+/* =========================================================
+   INFORMAÇÕES DE CONTATO
+   ========================================================= */
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+}
+
+.contact-icon {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--dourado-claro);
+  background: rgba(139, 30, 36, 0.2);
+  border: 1px solid rgba(196, 154, 74, 0.3);
+  border-radius: 9px;
+  font-size: 1rem;
 }
 
-.footer-brand {
-  color: var(--dourado-claro);
+.contact-item small {
+  display: block;
+  color: var(--dourado);
+  font-size: 0.73rem;
   font-weight: 700;
-  font-size: 1.05rem;
+  margin-bottom: 5px;
 }
 
-.footer-brand p {
+.contact-item p,
+.contact-item a {
   color: var(--texto-secundario);
-  font-size: 0.82rem;
-  font-weight: 400;
-  margin: 7px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-.footer-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-
-.footer-links a {
-  color: var(--texto-secundario);
+.contact-item a {
   text-decoration: none;
-  font-size: 0.86rem;
+  transition: color 0.25s ease;
 }
 
-.footer-links a:hover {
+.contact-item a:hover {
   color: var(--dourado-claro);
 }
 
-
 /* =========================================================
-   RESPONSIVIDADE — TABLETS
+   DECORAÇÃO DO PAINEL DE CONTATO
    ========================================================= */
 
-@media (max-width: 991px) {
+.contact-decoration {
+  margin-top: 27px;
+  padding: 15px;
+  text-align: center;
+  background: rgba(139, 30, 36, 0.12);
+  border: 1px solid rgba(196, 154, 74, 0.18);
+  border-radius: 10px;
+}
+
+.contact-decoration span {
+  display: block;
+  color: var(--dourado);
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.contact-decoration p {
+  color: var(--creme-escuro);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
   .contact-layout {
-    grid-template-columns: 1fr;
-    max-width: 750px;
+    width: min(560px, 90%);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+            "form"
+            "info";
+    margin-top: 15px;
   }
 
-  .contact-panel,
-  .form-panel {
-    padding: 30px;
+  .page-hero {
+    padding-top: 40px;
   }
 }
 
+@media (max-width: 480px) {
 
-/* =========================================================
-   RESPONSIVIDADE — CELULARES
-   ========================================================= */
-
-@media (max-width: 768px) {
-  .page-hero {
-    padding: 55px 15px 40px;
-  }
-
-  .container-narrow {
-    width: calc(100% - 30px);
-  }
-
-  .page-title {
-    font-size: 2rem;
-  }
-
-  .lead-copy {
-    font-size: 0.9rem;
-  }
-
-  .contact-layout {
-    gap: 22px;
-    padding-top: 10px;
-    padding-bottom: 55px;
-  }
-
-  .contact-panel,
-  .form-panel {
-    padding: 25px 20px;
-  }
-
-  .panel-title {
-    font-size: 1.4rem;
+  .form-panel,
+  .contact-panel {
+    padding: 20px;
   }
 
   .field-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .field-full {
@@ -523,99 +352,7 @@ select.form-control option {
     width: 100%;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .footer-links {
-    justify-content: center;
-  }
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE — TELAS PEQUENAS
-   ========================================================= */
-
-@media (max-width: 576px) {
-  .page-hero {
-    padding: 45px 12px 35px;
-  }
-
-  .container-narrow {
-    width: calc(100% - 24px);
-  }
-
-  .eyebrow {
-    font-size: 0.68rem;
-    letter-spacing: 2px;
-  }
-
   .page-title {
-    font-size: 1.65rem;
-  }
-
-  .page-title::after {
-    width: 65px;
-    margin-top: 15px;
-  }
-
-  .lead-copy {
-    font-size: 0.85rem;
-    line-height: 1.7;
-  }
-
-  .contact-panel,
-  .form-panel {
-    padding: 22px 16px;
-  }
-
-  .panel-title {
-    font-size: 1.25rem;
-  }
-
-  .panel-copy {
-    font-size: 0.85rem;
-  }
-
-  .contact-list {
-    gap: 20px;
-  }
-
-  .contact-icon {
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
-  }
-
-  .contact-item h3,
-  .contact-item h4 {
-    font-size: 0.9rem;
-  }
-
-  .contact-item p {
-    font-size: 0.82rem;
-  }
-
-  .form-control {
-    font-size: 0.85rem;
-    padding: 11px 12px;
-  }
-
-  textarea.form-control {
-    min-height: 115px;
-  }
-
-  .footer-inner {
-    width: calc(100% - 30px);
-  }
-
-  .footer-links {
-    gap: 15px;
-  }
-
-  .footer-links a {
-    font-size: 0.8rem;
+    font-size: 1.9rem;
   }
 }

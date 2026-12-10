@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,83 +14,139 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 
+  <!-- Tema global: controla o navbar e a identidade visual -->
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+
+  <!-- Estilos específicos da Home -->
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
+<!-- =====================================================
+     CABEÇALHO E NAVEGAÇÃO
+     Estrutura padronizada com as demais páginas
+     ===================================================== -->
+
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+
     <div class="container-fluid">
 
+      <!-- LOGO E IDENTIDADE -->
       <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
-        <img class="brand-logo" th:src="@{/img/logo.png}" alt="Logo Komorebi">
 
-        <span class="ms-3">
-          <span class="brand-title d-block">Komorebi</span>
-          <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
-        </span>
+        <img
+                class="brand-logo"
+                th:src="@{/img/logo.png}"
+                alt="Logo Komorebi">
+
+        <span>
+                    <span class="brand-title d-block">Komorebi</span>
+                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+                </span>
+
       </a>
 
-      <button class="navbar-toggler" type="button"
+      <!-- BOTÃO MOBILE -->
+      <button
+              class="navbar-toggler"
+              type="button"
               data-bs-toggle="collapse"
               data-bs-target="#navbarNav"
               aria-controls="navbarNav"
               aria-expanded="false"
               aria-label="Abrir menu">
+
         <span class="navbar-toggler-icon"></span>
+
       </button>
 
+      <!-- LINKS DE NAVEGAÇÃO -->
       <div class="collapse navbar-collapse" id="navbarNav">
+
         <ul class="navbar-nav ms-auto align-items-lg-center">
 
           <li class="nav-item">
-            <a class="nav-link active" th:href="@{/}">Home</a>
+            <a
+                    class="nav-link active"
+                    th:href="@{/}"
+                    aria-current="page">
+              Home
+            </a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/cardapio}">Cardápio</a>
+            <a class="nav-link" th:href="@{/cardapio}">
+              Cardápio
+            </a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" th:href="@{/contato}">Contato</a>
+            <a class="nav-link" th:href="@{/contato}">
+              Contato
+            </a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link nav-order" th:href="@{/delivery}">Pedir agora</a>
+            <a class="nav-link nav-order" th:href="@{/delivery}">
+              Pedir agora
+            </a>
           </li>
 
           <!-- ENTRAR -->
           <li class="nav-item" th:if="${clienteLogado != true}">
-            <a class="nav-link" th:href="@{/login}" title="Entrar na conta">
+            <a
+                    class="nav-link"
+                    th:href="@{/login}"
+                    title="Entrar na conta">
+
               <span aria-hidden="true">👤</span>
               Entrar
+
             </a>
           </li>
 
           <!-- SAIR -->
           <li class="nav-item" th:if="${clienteLogado == true}">
-            <form th:action="@{/logout}" method="post" class="m-0">
-              <button type="submit"
+
+            <form
+                    th:action="@{/logout}"
+                    method="post"
+                    class="m-0">
+
+              <button
+                      type="submit"
                       class="nav-link border-0 bg-transparent"
                       title="Sair da conta">
+
                 <span aria-hidden="true">↪</span>
                 Sair
+
               </button>
+
             </form>
+
           </li>
 
         </ul>
+
       </div>
 
     </div>
+
   </nav>
 </header>
 
+
 <main>
+
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
 
   <section class="hero container-narrow">
 
@@ -107,6 +164,7 @@
       </p>
 
       <div class="hero-actions">
+
         <a class="btn-brand" th:href="@{/cardapio}">
           Conhecer o cardápio
         </a>
@@ -114,6 +172,7 @@
         <a class="btn-ghost" th:href="@{/delivery}">
           Pedir delivery
         </a>
+
       </div>
 
       <div class="hero-proof">
@@ -126,9 +185,10 @@
 
     <div class="hero-visual">
 
-      <img class="hero-main-image"
-           th:src="@{/img/CARDAPIO4.png}"
-           alt="Seleção especial da culinária japonesa Komorebi">
+      <img
+              class="hero-main-image"
+              th:src="@{/img/CARDAPIO4.png}"
+              alt="Seleção especial da culinária japonesa Komorebi">
 
       <div class="hero-badge">
         <strong>25</strong>
@@ -139,131 +199,218 @@
 
   </section>
 
+
+  <!-- =====================================================
+       EXPERIÊNCIA KOMOREBI
+       ===================================================== -->
+
   <section class="section-block">
+
     <div class="container-narrow">
 
       <div class="section-intro">
+
         <div>
+
           <p class="eyebrow">A experiência Komorebi</p>
 
           <h2 class="section-heading">
             Hospitalidade em três princípios
           </h2>
+
         </div>
 
         <p>
           Do corte preciso à apresentação final, cada escolha traduz
           o equilíbrio e a delicadeza da gastronomia japonesa.
         </p>
+
       </div>
+
 
       <div class="feature-grid">
 
         <article class="feature-card">
+
           <span class="feature-number">01</span>
+
           <h3>Frescor acima de tudo</h3>
+
           <p>
             Selecionamos ingredientes de qualidade para preservar
             textura, aroma e sabor.
           </p>
+
         </article>
 
+
         <article class="feature-card">
+
           <span class="feature-number">02</span>
+
           <h3>Técnica e tradição</h3>
+
           <p>
             Receitas clássicas preparadas com cuidado, precisão
             e respeito às origens.
           </p>
+
         </article>
 
+
         <article class="feature-card">
+
           <span class="feature-number">03</span>
+
           <h3>Experiência acolhedora</h3>
+
           <p>
             Ambiente, atendimento e entrega pensados para tornar
             cada refeição especial.
           </p>
+
         </article>
 
       </div>
+
     </div>
+
   </section>
 
+
+  <!-- =====================================================
+       DESTAQUES DA CASA
+       ===================================================== -->
+
   <section class="section-block">
+
     <div class="container-narrow">
 
       <div class="section-intro">
+
         <div>
+
           <p class="eyebrow">Destaques da casa</p>
 
           <h2 class="section-heading">
             Sabores para descobrir
           </h2>
+
         </div>
 
         <a class="btn-ghost" th:href="@{/cardapio}">
           Ver cardápio completo
         </a>
+
       </div>
+
 
       <div class="dish-preview-grid">
 
         <article class="dish-preview">
-          <img th:src="@{/img/CARDAPIO3.png}" alt="Combinado tradicional">
+
+          <img
+                  th:src="@{/img/CARDAPIO3.png}"
+                  alt="Combinado tradicional"
+                  loading="lazy">
 
           <div class="dish-preview-info">
+
             <h3>Combinado Tradicional</h3>
+
             <span>R$ 68,00</span>
+
           </div>
+
         </article>
 
+
         <article class="dish-preview">
-          <img th:src="@{/img/CARDAPIO5.png}" alt="Sashimi de salmão">
+
+          <img
+                  th:src="@{/img/CARDAPIO5.png}"
+                  alt="Sashimi de salmão"
+                  loading="lazy">
 
           <div class="dish-preview-info">
+
             <h3>Sashimi de Salmão</h3>
+
             <span>R$ 38,00</span>
+
           </div>
+
         </article>
 
+
         <article class="dish-preview">
-          <img th:src="@{/img/CARDAPIO9.png}" alt="Ramen da casa">
+
+          <img
+                  th:src="@{/img/pratos/RAMEN.png}"
+                  alt="Ramen da casa"
+                  loading="lazy">
 
           <div class="dish-preview-info">
+
             <h3>Ramen da Casa</h3>
+
             <span>R$ 37,00</span>
+
           </div>
+
         </article>
 
       </div>
+
     </div>
+
   </section>
 
 </main>
 
+
+<!-- =====================================================
+     RODAPÉ
+     ===================================================== -->
+
 <footer class="site-footer">
+
   <div class="footer-inner">
 
     <div class="footer-brand">
+
       <strong>Komorebi</strong>
 
       <span>
-        © <span data-current-year></span> — Culinária japonesa com tradição.
-      </span>
+                © <span data-current-year></span> — Culinária japonesa com tradição.
+            </span>
+
     </div>
 
+
     <div class="footer-links">
+
       <a th:href="@{/cardapio}">Cardápio</a>
+
       <a th:href="@{/delivery}">Delivery</a>
+
       <a th:href="@{/contato}">Contato</a>
+
       <a th:href="@{/termos}">Termos</a>
+
     </div>
 
   </div>
+
 </footer>
 
+
+<!-- =====================================================
+     SCRIPTS
+     ===================================================== -->
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 <script th:src="@{/js/site.js}"></script>
 
 </body>

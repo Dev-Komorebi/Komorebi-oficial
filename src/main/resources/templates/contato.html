@@ -1,33 +1,36 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entre em contato com o restaurante Komorebi.">
+  <meta name="description" content="Entre em contato com o restaurante japonês Komorebi.">
 
   <title>Contato | Komorebi</title>
 
   <link rel="icon" th:href="@{/img/logo.png}" type="image/png">
 
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
         rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
+  <!-- CSS do projeto -->
   <link rel="stylesheet" th:href="@{/css/theme.css}">
   <link rel="stylesheet" th:href="@{/css/contato.css}">
 </head>
 
 <body>
 
-<!-- =====================================================
-     NAVBAR
-     ===================================================== -->
+<!-- ================= NAVBAR ================= -->
 
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+
     <div class="container-fluid">
 
       <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
@@ -35,12 +38,13 @@
              th:src="@{/img/logo.png}"
              alt="Logo Komorebi">
 
-        <span class="ms-3">
-                    <span class="brand-title d-block">Komorebi</span>
-                    <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
-                </span>
+        <span>
+          <span class="brand-title d-block">Komorebi</span>
+          <span class="brand-sub d-block">O Japão clássico no seu paladar</span>
+        </span>
       </a>
 
+      <!-- BOTÃO MOBILE -->
       <button class="navbar-toggler"
               type="button"
               data-bs-toggle="collapse"
@@ -52,8 +56,10 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
+      <!-- LINKS DE NAVEGAÇÃO -->
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
 
           <li class="nav-item">
             <a class="nav-link" th:href="@{/}">Home</a>
@@ -64,61 +70,100 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link active" th:href="@{/contato}">Contato</a>
+            <a class="nav-link active"
+               th:href="@{/contato}"
+               aria-current="page">
+              Contato
+            </a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link nav-order" th:href="@{/delivery}">Pedir agora</a>
+            <a class="nav-link nav-order" th:href="@{/delivery}">
+              Pedir agora
+            </a>
+          </li>
+
+          <!-- ENTRAR -->
+          <li class="nav-item" th:if="${clienteLogado != true}">
+            <a class="nav-link"
+               th:href="@{/login}"
+               title="Entrar na conta">
+
+              <span aria-hidden="true">👤</span>
+              Entrar
+            </a>
+          </li>
+
+          <!-- SAIR -->
+          <li class="nav-item" th:if="${clienteLogado == true}">
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="m-0">
+
+              <input type="hidden"
+                     th:name="${_csrf.parameterName}"
+                     th:value="${_csrf.token}">
+
+              <button type="submit"
+                      class="nav-link border-0 bg-transparent"
+                      title="Sair da conta">
+
+                <span aria-hidden="true">↪</span>
+                Sair
+              </button>
+            </form>
           </li>
 
         </ul>
       </div>
-
     </div>
   </nav>
 </header>
 
 
-<!-- =====================================================
-     HERO
-     ===================================================== -->
+<!-- ================= HERO ================= -->
 
 <section class="page-hero container-narrow">
 
   <p class="eyebrow">FALE CONOSCO</p>
 
-  <h1 class="page-title">Será um prazer atender você</h1>
+  <h1 class="page-title">
+    Será um prazer atender você
+  </h1>
 
   <p class="lead-copy">
     Tire dúvidas, envie sugestões ou converse com nossa equipe
-    sobre reservas e eventos.
+    sobre o Komorebi.
   </p>
 
 </section>
 
 
-<!-- =====================================================
-     CONTEÚDO PRINCIPAL
-     ===================================================== -->
+<!-- ================= CONTEÚDO PRINCIPAL ================= -->
 
 <main class="contact-layout container-narrow">
 
-  <!-- INFORMAÇÕES -->
+  <!-- INFORMAÇÕES DE CONTATO -->
 
   <aside class="contact-panel">
 
     <div class="panel-heading">
+
       <span class="panel-eyebrow">KOMOREBI</span>
+
       <h2 class="panel-title">Informações</h2>
+
       <p class="panel-copy">
         Escolha o canal mais conveniente para você.
       </p>
+
     </div>
 
     <div class="contact-list">
 
       <div class="contact-item">
         <span class="contact-icon">⌖</span>
+
         <div>
           <small>Endereço</small>
           <p>
@@ -130,16 +175,16 @@
 
       <div class="contact-item">
         <span class="contact-icon">☎</span>
+
         <div>
           <small>Telefone e WhatsApp</small>
-          <a href="tel:+5511999999999">
-            (11) 99999-9999
-          </a>
+          <a href="tel:+5511999999999">(11) 99999-9999</a>
         </div>
       </div>
 
       <div class="contact-item">
         <span class="contact-icon">◷</span>
+
         <div>
           <small>Horário de funcionamento</small>
           <p>
@@ -151,6 +196,7 @@
 
       <div class="contact-item">
         <span class="contact-icon">✉</span>
+
         <div>
           <small>E-mail</small>
           <a href="mailto:contato@komorebi.com.br">
@@ -161,6 +207,7 @@
 
       <div class="contact-item">
         <span class="contact-icon">◎</span>
+
         <div>
           <small>Redes sociais</small>
           <a href="https://instagram.com/komorebi"
@@ -175,7 +222,10 @@
 
     <div class="contact-decoration">
       <span>心</span>
-      <p>Tradição, sabor e hospitalidade japonesa.</p>
+
+      <p>
+        Tradição, sabor e hospitalidade japonesa.
+      </p>
     </div>
 
   </aside>
@@ -186,18 +236,53 @@
   <section class="form-panel">
 
     <div class="panel-heading">
-      <span class="panel-eyebrow">ESTAMOS À DISPOSIÇÃO</span>
-      <h2 class="panel-title">Envie uma mensagem</h2>
+
+      <span class="panel-eyebrow">
+        ESTAMOS À DISPOSIÇÃO
+      </span>
+
+      <h2 class="panel-title">
+        Envie uma mensagem
+      </h2>
+
       <p class="panel-copy">
         Nossa equipe responderá assim que possível.
       </p>
+
     </div>
 
-    <form class="demo-form">
+    <!-- MENSAGEM DE SUCESSO -->
+
+    <div th:if="${sucessoContato}"
+         class="alert alert-success"
+         role="alert"
+         th:text="${sucessoContato}">
+    </div>
+
+    <!-- MENSAGEM DE ERRO -->
+
+    <div th:if="${erroContato}"
+         class="alert alert-danger"
+         role="alert"
+         th:text="${erroContato}">
+    </div>
+
+    <!-- FORMULÁRIO DE CONTATO -->
+
+    <form class="contact-form"
+          th:action="@{/contato/enviar}"
+          method="post">
+
+      <!-- TOKEN CSRF -->
+      <input type="hidden"
+             th:name="${_csrf.parameterName}"
+             th:value="${_csrf.token}">
 
       <div class="field-grid">
 
+        <!-- NOME -->
         <div class="field-group">
+
           <label class="form-label" for="nome">
             Nome completo
           </label>
@@ -207,12 +292,14 @@
                  name="nome"
                  type="text"
                  autocomplete="name"
+                 maxlength="100"
                  required
-                 placeholder="Seu nome">
+                 placeholder="Digite seu nome">
         </div>
 
-
+        <!-- E-MAIL -->
         <div class="field-group">
+
           <label class="form-label" for="email">
             E-mail
           </label>
@@ -222,12 +309,14 @@
                  name="email"
                  type="email"
                  autocomplete="email"
+                 maxlength="150"
                  required
-                 placeholder="voce@email.com">
+                 placeholder="seuemail@exemplo.com">
         </div>
 
-
+        <!-- TELEFONE -->
         <div class="field-group">
+
           <label class="form-label" for="telefone">
             Telefone
           </label>
@@ -237,22 +326,27 @@
                  name="telefone"
                  type="tel"
                  inputmode="tel"
-                 maxlength="15"
-                 placeholder="(11) 99999-9999">
+                 autocomplete="tel"
+                 maxlength="20"
+                 placeholder="(00) 00000-0000">
         </div>
 
-
+        <!-- ASSUNTO -->
         <div class="field-group">
+
           <label class="form-label" for="motivo">
             Assunto
           </label>
 
-          <select class="form-control"
+          <select class="form-select"
                   id="motivo"
                   name="motivo"
                   required>
 
-            <option value="">Selecione</option>
+            <option value="" selected disabled>
+              Selecione um assunto
+            </option>
+
             <option value="Reserva">Reserva</option>
             <option value="Dúvida">Dúvida</option>
             <option value="Sugestão">Sugestão</option>
@@ -262,8 +356,9 @@
           </select>
         </div>
 
-
+        <!-- MENSAGEM -->
         <div class="field-group field-full">
+
           <label class="form-label" for="mensagem">
             Mensagem
           </label>
@@ -272,29 +367,23 @@
                     id="mensagem"
                     name="mensagem"
                     rows="5"
+                    maxlength="10000"
                     required
-                    placeholder="Como podemos ajudar?"></textarea>
+                    placeholder="Escreva sua mensagem..."></textarea>
         </div>
 
       </div>
 
-
       <p class="form-note">
-        Ao enviar, você concorda com o uso dos dados
-        apenas para retorno do contato.
+        Seus dados serão utilizados para responder
+        à sua solicitação de contato.
       </p>
 
-
+      <!-- BOTÃO ENVIAR -->
       <button class="btn-send" type="submit">
-        Enviar mensagem
-        <span>→</span>
+        <span>Enviar mensagem</span>
+        <span class="send-arrow">→</span>
       </button>
-
-
-      <div class="form-feedback" role="status">
-        Mensagem preparada com sucesso. Integre o formulário
-        a um backend para realizar o envio.
-      </div>
 
     </form>
 
@@ -303,21 +392,22 @@
 </main>
 
 
-<!-- =====================================================
-     FOOTER
-     ===================================================== -->
+<!-- ================= FOOTER ================= -->
 
 <footer class="site-footer">
 
   <div class="footer-inner">
 
     <div class="footer-brand">
-      <strong>Komorebi</strong>
-      <span>
-        © <span data-current-year></span> — Culinária japonesa com tradição.
-      </span>
-    </div>
 
+      <strong>Komorebi</strong>
+
+      <span>
+        © <span data-current-year></span>
+        — Culinária japonesa com tradição.
+      </span>
+
+    </div>
 
     <div class="footer-links">
       <a th:href="@{/cardapio}">Cardápio</a>
@@ -331,7 +421,10 @@
 </footer>
 
 
+<!-- SCRIPTS -->
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 <script th:src="@{/js/site.js}"></script>
 
 </body>
